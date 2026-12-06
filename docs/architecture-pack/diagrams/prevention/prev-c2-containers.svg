@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1600" viewBox="0 0 2200 1600" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker></defs>
+<rect width="2200" height="1600" fill="#ffffff"/>
+<text x="40" y="44" font-size="21" font-weight="bold" fill="#1a1a1a">Containers: prevention and everything it runs on</text>
+<text x="40" y="68" font-size="12.5" fill="#555555">C4 Level 2, focused on the prevention service. Every container it calls, every piece of runtime infrastructure, and the outside systems. Arrows to a dashed group apply to each container in it.</text>
+<rect x="40" y="300" width="1740" height="1060" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="54" y="1334" font-size="13" font-weight="bold" fill="#1a1a1a">Adili Online v3</text>
+<text x="54" y="1349" font-size="10.5" fill="#555555">[Software System]</text>
+<rect x="60" y="730" width="1680" height="190" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="74" y="894" font-size="13" font-weight="bold" fill="#1a1a1a">Platform services prevention calls</text>
+<text x="74" y="909" font-size="10.5" fill="#555555">[Group: REST /internal/v1]</text>
+<rect x="60" y="960" width="1680" height="190" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="74" y="1124" font-size="13" font-weight="bold" fill="#1a1a1a">Data and runtime</text>
+<text x="74" y="1139" font-size="10.5" fill="#555555">[Group]</text>
+<path d="M220.0,230.0 L220.0,290.0 L420.0,290.0 L420.0,330.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M480.0,230.0 L480.0,330.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M720.0,230.0 L720.0,330.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M960.0,230.0 L960.0,330.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1260.0,230.0 L1260.0,290.0 L1040.0,290.0 L1040.0,330.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1080.0,385.0 L1160.0,385.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M730.0,440.0 L730.0,520.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M380.0,595.0 L300.0,595.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1080.0,595.0 L1180.0,595.0" fill="none" stroke="#333333" stroke-width="1.3" marker-start="url(#arrS)" marker-end="url(#arr)"/>
+<path d="M560.0,670.0 L560.0,730.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M395.0,670.0 L395.0,990.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M725.0,670.0 L725.0,990.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1055.0,670.0 L1055.0,990.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M510.0,878.0 L510.0,1180.0 L205.0,1180.0 L205.0,1205.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M560.0,878.0 L560.0,1430.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M600.0,878.0 L600.0,1180.0 L770.0,1180.0 L770.0,1220.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1000.0,1120.0 L1000.0,1220.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1120.0,1120.0 L1120.0,1170.0 L1350.0,1170.0 L1350.0,1220.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1060.0,520.0 L1060.0,490.0 L1790.0,490.0 L1790.0,385.0 L1820.0,385.0" fill="none" stroke="#333333" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<path d="M1820.0,575.0 L1550.0,575.0 L1550.0,760.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1300.0,878.0 L1300.0,945.0 L1790.0,945.0 L1790.0,1050.0 L1820.0,1050.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="120" y="106" width="200" height="124" rx="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="220.0" cy="102" r="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="220.0" y="152.8" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">EACC ICT administrator</text>
+<text x="220.0" y="166.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person]</text>
+<text x="220.0" y="185.8" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">Creates accounts; approves role</text>
+<text x="220.0" y="199.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">grants (E15).</text>
+<rect x="380" y="106" width="200" height="124" rx="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="480.0" cy="102" r="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="480.0" y="146.0" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Institution focal person</text>
+<text x="480.0" y="159.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person]</text>
+<text x="480.0" y="179.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">Accounting officer, CPC secretary or</text>
+<text x="480.0" y="192.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">IAO. Submits plans, reports,</text>
+<text x="480.0" y="206.3" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">matrices.</text>
+<rect x="620" y="106" width="200" height="124" rx="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="720.0" cy="102" r="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="720.0" y="152.8" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">EACC prevention officer</text>
+<text x="720.0" y="166.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person]</text>
+<text x="720.0" y="185.8" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">Holds a portfolio; reviews, assesses,</text>
+<text x="720.0" y="199.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">examines.</text>
+<rect x="860" y="106" width="200" height="124" rx="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="960.0" cy="102" r="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="960.0" y="151.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Preventive Services</text>
+<text x="960.0" y="168.1" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">management</text>
+<text x="960.0" y="182.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person]</text>
+<text x="960.0" y="201.1" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">ADD, DD, Director: approve and sign.</text>
+<rect x="1160" y="106" width="200" height="124" rx="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="1260.0" cy="102" r="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1260.0" y="152.8" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Auditor</text>
+<text x="1260.0" y="166.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person]</text>
+<text x="1260.0" y="185.8" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">Reads the audit trail and access</text>
+<text x="1260.0" y="199.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">history.</text>
+<rect x="380" y="330" width="700" height="110" rx="6" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="730.0" y="373.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Staff console</text>
+<text x="730.0" y="387.6" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: TanStack Start, BFF]</text>
+<text x="730.0" y="406.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Portfolios, cycles, submissions, review queues, examinations, matrices, advisories, letters, dashboards. Institution users see only their institution.</text>
+<rect x="1017.7" y="336.0" width="56.3" height="14" rx="7" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="1045.9" y="346.2" font-size="8.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle" letter-spacing="0.4">EXTENDED</text>
+<rect x="1160" y="330" width="280" height="110" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="1300.0" y="366.9" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Identity provider</text>
+<text x="1300.0" y="380.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Keycloak 26]</text>
+<text x="1300.0" y="399.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Sign-in and MFA for staff and institution users; one</text>
+<text x="1300.0" y="413.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">account per person.</text>
+<rect x="60" y="525" width="240" height="140" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="180.0" y="576.9" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">ai-gateway</text>
+<text x="180.0" y="590.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS service]</text>
+<text x="180.0" y="609.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Optional: reads uploaded Word or Excel</text>
+<text x="180.0" y="623.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">templates into plan rows (Q-P04).</text>
+<rect x="380" y="520" width="700" height="150" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="730.0" y="576.9" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">prevention</text>
+<text x="730.0" y="590.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS service]</text>
+<text x="730.0" y="609.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">PC cycles, submissions, review and feedback, scoring; examinations, risk assessments, programme monitoring, assessment visits, follow-ups,</text>
+<text x="730.0" y="623.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">empowerment; findings; one recommendation register; implementation matrices; general advisories; directives.</text>
+<rect x="1044.2" y="526.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1059.1" y="536.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="1180" y="520" width="270" height="150" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="1315.0" y="570.0" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">complaints</text>
+<text x="1315.0" y="583.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS service]</text>
+<text x="1315.0" y="603.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Takes referrals when a review finds individual</text>
+<text x="1315.0" y="616.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">misconduct; its s.44 recommendations join the</text>
+<text x="1315.0" y="630.3" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">register.</text>
+<rect x="1414.2" y="526.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1429.1" y="536.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="80" y="760" width="300" height="118" rx="6" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="230.0" y="800.9" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">directory</text>
+<text x="230.0" y="814.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS service]</text>
+<text x="230.0" y="833.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Institutions and file numbers, officer portfolios, people,</text>
+<text x="230.0" y="847.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">accounts and role grants, policy periods.</text>
+<rect x="317.7" y="766.0" width="56.3" height="14" rx="7" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="345.9" y="776.2" font-size="8.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle" letter-spacing="0.4">EXTENDED</text>
+<rect x="410" y="760" width="300" height="118" rx="6" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="560.0" y="800.9" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">documents</text>
+<text x="560.0" y="814.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS service]</text>
+<text x="560.0" y="833.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Only service touching files: quarantine, scan, EDRMS</text>
+<text x="560.0" y="847.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">adapter; signed PDFs with QR; hashes.</text>
+<rect x="647.7" y="766.0" width="56.3" height="14" rx="7" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="675.9" y="776.2" font-size="8.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle" letter-spacing="0.4">EXTENDED</text>
+<rect x="740" y="760" width="300" height="118" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="890.0" y="800.9" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">correspondence</text>
+<text x="890.0" y="814.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS service]</text>
+<text x="890.0" y="833.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Threads with institutions: feedback, resubmission requests,</text>
+<text x="890.0" y="847.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">notices, report handover.</text>
+<rect x="1004.2" y="766.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1019.1" y="776.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="1070" y="760" width="300" height="118" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="1220.0" y="800.9" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">notifications</text>
+<text x="1220.0" y="814.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS service]</text>
+<text x="1220.0" y="833.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Email and SMS: cycle notices, deadline reminders,</text>
+<text x="1220.0" y="847.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">new-letter alerts.</text>
+<rect x="1400" y="760" width="300" height="118" rx="6" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1550.0" y="807.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">integration-gateway</text>
+<text x="1550.0" y="821.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS service]</text>
+<text x="1550.0" y="840.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Adapters with retries: EACC HR feed of staff changes.</text>
+<rect x="1637.7" y="766.0" width="56.3" height="14" rx="7" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="1665.9" y="776.2" font-size="8.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle" letter-spacing="0.4">EXTENDED</text>
+<path d="M300,1000 A95.0,10 0 0,1 490,1000 L490,1110 A95.0,10 0 0,1 300,1110 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<path d="M300,1000 A95.0,10 0 0,0 490,1000" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="395.0" y="1038.0" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Prevention DB</text>
+<text x="395.0" y="1051.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: PostgreSQL, Patroni]</text>
+<text x="395.0" y="1071.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Cycles, submissions, scores,</text>
+<text x="395.0" y="1084.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">engagements, findings,</text>
+<text x="395.0" y="1098.3" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">recommendations, advisories.</text>
+<rect x="454.2" y="1006.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="469.1" y="1016.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="630" y="990" width="190" height="130" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="725.0" y="1030.0" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Workflow engine</text>
+<text x="725.0" y="1043.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Temporal]</text>
+<text x="725.0" y="1063.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Deadlines, reminders, feedback</text>
+<text x="725.0" y="1076.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">times, matrix due, overdue,</text>
+<text x="725.0" y="1090.3" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">escalation.</text>
+<path d="M972,990 L1138,990 A12,65.0 0 0,1 1138,1120 L972,1120 A12,65.0 0 0,1 972,990 Z" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<path d="M1138,990 A12,65.0 0 0,0 1138,1120" fill="none" stroke="#555555" stroke-width="1.2"/>
+<text x="1049.0" y="1028.0" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Message broker</text>
+<text x="1049.0" y="1041.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: RabbitMQ]</text>
+<text x="1049.0" y="1061.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Events through the outbox:</text>
+<text x="1049.0" y="1074.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">submission.*, feedback.*,</text>
+<text x="1049.0" y="1088.3" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">recommendation.*</text>
+<rect x="1290" y="990" width="190" height="130" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="1385.0" y="1030.0" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Secrets and keys</text>
+<text x="1385.0" y="1043.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: OpenBao]</text>
+<text x="1385.0" y="1063.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Database credentials and</text>
+<text x="1385.0" y="1076.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">field-encryption keys for every</text>
+<text x="1385.0" y="1090.3" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">service.</text>
+<path d="M90,1215 A115.0,10 0 0,1 320,1215 L320,1287 A115.0,10 0 0,1 90,1287 Z" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="1.2"/>
+<path d="M90,1215 A115.0,10 0 0,0 320,1215" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="205.0" y="1240.8" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Quarantine volume</text>
+<text x="205.0" y="1254.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Local persistent volume]</text>
+<text x="205.0" y="1273.8" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Unscanned uploads only; emptied after the</text>
+<text x="205.0" y="1287.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">scan.</text>
+<rect x="257.7" y="1221.0" width="56.3" height="14" rx="7" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="285.9" y="1231.2" font-size="8.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle" letter-spacing="0.4">EXTENDED</text>
+<rect x="400" y="1430" width="320" height="120" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="560.0" y="1476.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">EACC EDRMS (Alfresco)</text>
+<text x="560.0" y="1490.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="560.0" y="1509.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">EACC&#x27;s records system: the store of record for every file.</text>
+<rect x="660" y="1220" width="220" height="110" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="770.0" y="1256.8" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">ClamAV and Gotenberg</text>
+<text x="770.0" y="1270.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Containers]</text>
+<text x="770.0" y="1289.8" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Virus scan; HTML to PDF for letters and</text>
+<text x="770.0" y="1303.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">reports.</text>
+<rect x="940" y="1220" width="240" height="110" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="1060.0" y="1263.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">audit</text>
+<text x="1060.0" y="1277.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS service + own DB]</text>
+<text x="1060.0" y="1296.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Hash-chained record of every action and read.</text>
+<rect x="1220" y="1220" width="260" height="110" rx="6" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1350.0" y="1256.8" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">reporting</text>
+<text x="1350.0" y="1270.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS service + read models]</text>
+<text x="1350.0" y="1289.8" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Compliance by quarter, scores, implementation</text>
+<text x="1350.0" y="1303.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">rates, dashboards.</text>
+<rect x="1417.7" y="1226.0" width="56.3" height="14" rx="7" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="1445.9" y="1236.2" font-size="8.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle" letter-spacing="0.4">EXTENDED</text>
+<rect x="1820" y="330" width="330" height="110" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1985.0" y="371.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Government PC evaluation</text>
+<text x="1985.0" y="385.6" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="1985.0" y="404.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Performance management unit: receives final PC scores.</text>
+<rect x="1820" y="520" width="330" height="110" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1985.0" y="561.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">EACC HR system</text>
+<text x="1985.0" y="575.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="1985.0" y="594.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Joiners, department moves, exits.</text>
+<rect x="1820" y="990" width="330" height="120" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1985.0" y="1036.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Email and SMS providers</text>
+<text x="1985.0" y="1050.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="1985.0" y="1069.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Deliver notices and reminders.</text>
+<rect x="248.9" y="246.0" width="102.2" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="300.0" y="259.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Manages users and</text>
+<text x="300.0" y="272.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">grants</text>
+<text x="300.0" y="284.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="445.8" y="263.0" width="68.4" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="480.0" y="276.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Submits and</text>
+<text x="480.0" y="289.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">responds</text>
+<text x="480.0" y="301.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="684.9" y="263.0" width="70.1" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="720.0" y="276.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Reviews and</text>
+<text x="720.0" y="289.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">examines</text>
+<text x="720.0" y="301.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="922.6" y="263.0" width="74.8" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="960.0" y="276.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Approves and</text>
+<text x="960.0" y="289.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">signs</text>
+<text x="960.0" y="301.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="1126.8" y="254.5" width="46.4" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1150.0" y="268.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Audits</text>
+<text x="1150.0" y="280.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="1082.0" y="352.5" width="75.9" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1120.0" y="366.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Signs users in</text>
+<text x="1120.0" y="378.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[OIDC, MFA]</text>
+<rect x="686.7" y="464.5" width="86.5" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="730.0" y="478.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Calls</text>
+<text x="730.0" y="490.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[REST /v1, JSON]</text>
+<rect x="310.4" y="540.0" width="59.1" height="56.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="340.0" y="553.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Reads</text>
+<text x="340.0" y="566.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">templates</text>
+<text x="340.0" y="578.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[REST</text>
+<text x="340.0" y="590.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">/internal/v1]</text>
+<rect x="1081.5" y="552.5" width="96.9" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1130.0" y="566.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Refers misconduct</text>
+<text x="1130.0" y="578.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[events]</text>
+<rect x="543.3" y="690.5" width="33.3" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="560.0" y="704.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Calls</text>
+<rect x="358.2" y="924.5" width="73.6" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="395.0" y="938.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Reads, writes</text>
+<text x="395.0" y="950.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[SQL]</text>
+<rect x="687.0" y="924.5" width="75.9" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="725.0" y="938.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Starts, signals</text>
+<text x="725.0" y="950.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[gRPC]</text>
+<rect x="1010.6" y="924.5" width="88.8" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1055.0" y="938.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Publishes</text>
+<text x="1055.0" y="950.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[AMQP via outbox]</text>
+<rect x="330.5" y="1164.0" width="59.0" height="32.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="360.0" y="1177.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Holds until</text>
+<text x="360.0" y="1190.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">scanned</text>
+<rect x="479.7" y="1373.0" width="160.6" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="560.0" y="1386.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Stores and reads every file once</text>
+<text x="560.0" y="1399.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">clean</text>
+<text x="560.0" y="1411.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[REST or CMIS (to confirm)]</text>
+<rect x="649.7" y="1164.5" width="80.6" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="690.0" y="1178.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Scans, renders</text>
+<text x="690.0" y="1190.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTP]</text>
+<rect x="976.0" y="1154.5" width="47.9" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1000.0" y="1168.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Delivers</text>
+<text x="1000.0" y="1180.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[AMQP]</text>
+<rect x="1226.0" y="1154.5" width="47.9" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1250.0" y="1168.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Delivers</text>
+<text x="1250.0" y="1180.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[AMQP]</text>
+<rect x="1440.4" y="474.5" width="119.1" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1500.0" y="488.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Exports final PC scores</text>
+<text x="1500.0" y="500.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[file today]</text>
+<rect x="1623.4" y="553.0" width="113.3" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1680.0" y="566.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Sends joiners, moves,</text>
+<text x="1680.0" y="579.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">exits</text>
+<text x="1680.0" y="591.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[file or API]</text>
+<rect x="1568.2" y="923.5" width="63.7" height="43.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1600.0" y="937.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Sends</text>
+<text x="1600.0" y="949.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[SMTP, SMS</text>
+<text x="1600.0" y="961.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">API]</text>
+<rect x="1820" y="1150" width="270" height="212" rx="6" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1832" y="1169" font-size="11.5" font-weight="bold" fill="#1a1a1a">Key</text>
+<circle cx="1846" cy="1184" r="5" fill="#2e2e2e"/><rect x="1836" y="1188" width="20" height="12" rx="5" fill="#2e2e2e"/>
+<text x="1872" y="1195" font-size="10.5" fill="#1a1a1a">User</text>
+<rect x="1832" y="1208" width="28" height="18" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="1872" y="1221" font-size="10.5" fill="#1a1a1a">New container or component</text>
+<rect x="1832" y="1234" width="28" height="18" rx="3" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1872" y="1247" font-size="10.5" fill="#1a1a1a">Platform, extended</text>
+<rect x="1832" y="1260" width="28" height="18" rx="3" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="1872" y="1273" font-size="10.5" fill="#1a1a1a">Platform, reused</text>
+<rect x="1832" y="1286" width="28" height="18" rx="3" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1872" y="1299" font-size="10.5" fill="#1a1a1a">External system</text>
+<rect x="1832" y="1312" width="28" height="18" rx="3" fill="none" stroke="#666" stroke-dasharray="5 3"/>
+<text x="1872" y="1325" font-size="10.5" fill="#1a1a1a">Boundary or group</text>
+<path d="M1832,1347 L1860,1347" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="1872" y="1351" font-size="10.5" fill="#1a1a1a">Relationship</text>
+<text x="40" y="1584" font-size="10.5" fill="#555555">C4 model, Level 2 (Container) · Draft v0.2 · 27 Nov 2026</text>
+</svg>

@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1500" viewBox="0 0 1900 1500" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker></defs>
+<rect width="1900" height="1500" fill="#ffffff"/>
+<text x="40" y="44" font-size="21" font-weight="bold" fill="#1a1a1a">Containers: DIALs (Commission side)</text>
+<text x="40" y="68" font-size="12.5" fill="#555555">C4 Level 2. The same containers run on the hosted platform (many Commissions) and in a dedicated installation (one Commission). Arrows to a dashed group apply to each container in it.</text>
+<rect x="40" y="255" width="1430" height="1000" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="54" y="1229" font-size="13" font-weight="bold" fill="#1a1a1a">DIALs (Commission side)</text>
+<text x="54" y="1244" font-size="10.5" fill="#555555">[Software System]</text>
+<rect x="60" y="445" width="1390" height="250" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="74" y="669" font-size="13" font-weight="bold" fill="#1a1a1a">Domain services</text>
+<text x="74" y="684" font-size="10.5" fill="#555555">[Group: services, REST /v1 and internal]</text>
+<rect x="60" y="725" width="1390" height="215" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="74" y="914" font-size="13" font-weight="bold" fill="#1a1a1a">Data and runtime</text>
+<text x="74" y="929" font-size="10.5" fill="#555555">[Group]</text>
+<rect x="60" y="970" width="1390" height="225" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="74" y="1169" font-size="13" font-weight="bold" fill="#1a1a1a">Platform services</text>
+<text x="74" y="1184" font-size="10.5" fill="#555555">[Group: services]</text>
+<path d="M220.0,235.0 L220.0,285.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M890.0,235.0 L890.0,285.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1250.0,235.0 L1250.0,265.0 L1000.0,265.0 L1000.0,285.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M550.0,285.0 L550.0,205.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M360.0,354.0 L420.0,354.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M740.0,354.0 L680.0,354.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M220.0,400.0 L220.0,445.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M890.0,400.0 L890.0,445.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M640.0,695.0 L640.0,725.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1335.0,695.0 L1335.0,970.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M185.0,1000.0 L185.0,885.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M250.0,1140.0 L250.0,1320.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M415.0,1140.0 L415.0,1320.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M875.0,1140.0 L875.0,1320.0" fill="none" stroke="#333333" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<path d="M1105.0,1140.0 L1105.0,1320.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1440.0,1070.0 L1570.0,1070.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="110" y="126" width="220" height="109" rx="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="220.0" cy="122" r="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="220.0" y="163.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Declarants, applicants, law</text>
+<text x="220.0" y="180.6" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">enforcement</text>
+<text x="220.0" y="194.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person]</text>
+<text x="220.0" y="213.6" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">Use the portal.</text>
+<rect x="425" y="110" width="250" height="95" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="550.0" y="144.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Commission directory</text>
+<text x="550.0" y="158.1" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="550.0" y="177.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Optional staff sign-in.</text>
+<rect x="780" y="126" width="220" height="109" rx="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="890.0" cy="122" r="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="890.0" y="163.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Commission staff and</text>
+<text x="890.0" y="180.6" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">administrators</text>
+<text x="890.0" y="194.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person]</text>
+<text x="890.0" y="213.6" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">Use the console.</text>
+<rect x="1150" y="126" width="200" height="109" rx="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="1250.0" cy="122" r="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1250.0" y="163.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">EACC platform</text>
+<text x="1250.0" y="180.6" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">administrator</text>
+<text x="1250.0" y="194.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person]</text>
+<text x="1250.0" y="213.6" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">Hosted platform only.</text>
+<rect x="80" y="285" width="280" height="115" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="220.0" y="324.4" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Portal</text>
+<text x="220.0" y="338.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Web app]</text>
+<text x="220.0" y="357.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Activation, filing, clarifications, access requests, my</text>
+<text x="220.0" y="371.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">documents.</text>
+<rect x="420" y="285" width="260" height="115" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="550.0" y="324.4" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Identity</text>
+<text x="550.0" y="338.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Sign-in service]</text>
+<text x="550.0" y="357.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Accounts, second factor, step-up; optional</text>
+<text x="550.0" y="371.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">federation.</text>
+<rect x="740" y="285" width="300" height="115" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="890.0" y="324.4" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Console</text>
+<text x="890.0" y="338.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Web app]</text>
+<text x="890.0" y="357.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Review, enforcement, access, registers, Form M,</text>
+<text x="890.0" y="371.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">configuration.</text>
+<rect x="1100" y="285" width="320" height="115" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1260.0" y="331.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Verification page</text>
+<text x="1260.0" y="345.1" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Web app]</text>
+<text x="1260.0" y="364.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Public check of letters and receipts by QR code.</text>
+<rect x="80" y="475" width="210" height="175" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="185.0" y="537.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">blueprint</text>
+<text x="185.0" y="551.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Service]</text>
+<text x="185.0" y="570.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Coverage, structures, scopes, roles,</text>
+<text x="185.0" y="584.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">workflows, settings, bindings; policy</text>
+<text x="185.0" y="597.8" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">answers.</text>
+<rect x="310" y="475" width="210" height="175" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="415.0" y="544.4" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">roster</text>
+<text x="415.0" y="558.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Service]</text>
+<text x="415.0" y="577.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">HR intake, placement in structures,</text>
+<text x="415.0" y="591.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">obligations.</text>
+<rect x="540" y="475" width="210" height="175" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="645.0" y="544.4" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">declarations</text>
+<text x="645.0" y="558.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Service]</text>
+<text x="645.0" y="577.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Drafts, material changes, submission,</text>
+<text x="645.0" y="591.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">receipts.</text>
+<rect x="770" y="475" width="210" height="175" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="875.0" y="544.4" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">review</text>
+<text x="875.0" y="558.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Service]</text>
+<text x="875.0" y="577.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Analysis, clarification, determination,</text>
+<text x="875.0" y="591.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">enforcement, referral.</text>
+<rect x="1000" y="475" width="210" height="175" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1105.0" y="544.4" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">access</text>
+<text x="1105.0" y="558.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Service]</text>
+<text x="1105.0" y="577.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Form K, law enforcement, own copies,</text>
+<text x="1105.0" y="591.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">register.</text>
+<rect x="1230" y="475" width="210" height="175" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1335.0" y="551.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">reporting</text>
+<text x="1335.0" y="565.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Service]</text>
+<text x="1335.0" y="584.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Registers, dashboards, Form M.</text>
+<path d="M80,765 A105.0,10 0 0,1 290,765 L290,875 A105.0,10 0 0,1 80,875 Z" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<path d="M80,765 A105.0,10 0 0,0 290,765" fill="none" stroke="#555555" stroke-width="1.2"/>
+<text x="185.0" y="816.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Quarantine volume</text>
+<text x="185.0" y="830.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Local volume]</text>
+<text x="185.0" y="849.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Uploads until scanned.</text>
+<path d="M310,765 A105.0,10 0 0,1 520,765 L520,875 A105.0,10 0 0,1 310,875 Z" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<path d="M310,765 A105.0,10 0 0,0 520,765" fill="none" stroke="#555555" stroke-width="1.2"/>
+<text x="415.0" y="816.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Service databases</text>
+<text x="415.0" y="830.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: PostgreSQL]</text>
+<text x="415.0" y="849.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">One per service; tenant on every row.</text>
+<path d="M552,755 L738,755 A12,65.0 0 0,1 738,885 L552,885 A12,65.0 0 0,1 552,755 Z" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<path d="M738,755 A12,65.0 0 0,0 738,885" fill="none" stroke="#555555" stroke-width="1.2"/>
+<text x="639.0" y="806.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Message broker</text>
+<text x="639.0" y="820.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: AMQP]</text>
+<text x="639.0" y="839.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Events via outbox.</text>
+<rect x="770" y="755" width="210" height="130" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="875.0" y="808.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Timers and workflows</text>
+<text x="875.0" y="822.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Workflow engine or worker]</text>
+<text x="875.0" y="841.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Legal clocks, reminders, ladders.</text>
+<rect x="1000" y="755" width="210" height="130" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="1105.0" y="808.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Secrets and keys</text>
+<text x="1105.0" y="822.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Vault]</text>
+<text x="1105.0" y="841.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Per-Commission keys.</text>
+<rect x="80" y="1000" width="210" height="140" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="185.0" y="1058.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">documents</text>
+<text x="185.0" y="1072.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Service]</text>
+<text x="185.0" y="1091.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Scan, store, signed PDFs with QR.</text>
+<rect x="310" y="1000" width="210" height="140" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="415.0" y="1058.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">notifications</text>
+<text x="415.0" y="1072.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Service]</text>
+<text x="415.0" y="1091.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Email, SMS, in-app.</text>
+<rect x="540" y="1000" width="210" height="140" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="645.0" y="1058.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">audit</text>
+<text x="645.0" y="1072.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Service]</text>
+<text x="645.0" y="1091.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Tamper-evident trail, reads included.</text>
+<rect x="770" y="1000" width="210" height="140" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="875.0" y="1058.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">assistance</text>
+<text x="875.0" y="1072.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Service]</text>
+<text x="875.0" y="1091.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Optional, labelled, switchable.</text>
+<rect x="1000" y="1000" width="210" height="140" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1105.0" y="1058.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">integration gateway</text>
+<text x="1105.0" y="1072.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Service]</text>
+<text x="1105.0" y="1091.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">HR, payroll, registries.</text>
+<rect x="1230" y="1000" width="210" height="140" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1335.0" y="1058.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">EACC exchange</text>
+<text x="1335.0" y="1072.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Service]</text>
+<text x="1335.0" y="1091.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Form M, referrals, EACC messages.</text>
+<rect x="80" y="1320" width="210" height="110" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="185.0" y="1361.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Document store</text>
+<text x="185.0" y="1375.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="185.0" y="1394.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">S3-compatible or Commission EDRMS.</text>
+<rect x="310" y="1320" width="210" height="110" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="415.0" y="1361.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Email and SMS</text>
+<text x="415.0" y="1375.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="415.0" y="1394.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Providers.</text>
+<rect x="770" y="1320" width="210" height="110" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="875.0" y="1361.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">AI model provider</text>
+<text x="875.0" y="1375.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="875.0" y="1394.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Optional, approved per Commission.</text>
+<rect x="1000" y="1320" width="210" height="110" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1105.0" y="1361.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">HR, payroll, registries</text>
+<text x="1105.0" y="1375.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="1105.0" y="1394.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">KRA, NTSA, BRS, ArdhiSasa, IPRS.</text>
+<rect x="1570" y="1010" width="290" height="120" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1715.0" y="1056.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">EACC Core</text>
+<text x="1715.0" y="1070.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="1715.0" y="1089.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Separate system.</text>
+<rect x="196.8" y="244.5" width="46.4" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="220.0" y="258.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Uses</text>
+<text x="220.0" y="270.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="866.8" y="244.5" width="46.4" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="890.0" y="258.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Uses</text>
+<text x="890.0" y="270.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="1106.8" y="246.5" width="46.4" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1130.0" y="260.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Uses</text>
+<text x="1130.0" y="272.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="510.8" y="229.5" width="78.5" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="550.0" y="243.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Federates</text>
+<text x="550.0" y="255.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[SAML or OIDC]</text>
+<rect x="366.3" y="314.5" width="47.4" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="390.0" y="328.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Signs in</text>
+<text x="390.0" y="340.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[OIDC]</text>
+<rect x="686.3" y="314.5" width="47.4" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="710.0" y="328.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Signs in</text>
+<text x="710.0" y="340.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[OIDC]</text>
+<rect x="247.0" y="406.5" width="55.9" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="275.0" y="420.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Call</text>
+<text x="275.0" y="432.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[REST /v1]</text>
+<rect x="917.0" y="406.5" width="55.9" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="945.0" y="420.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Call</text>
+<text x="945.0" y="432.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[REST /v1]</text>
+<rect x="686.1" y="700.5" width="147.7" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="760.0" y="714.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Own DB, events, timers, keys</text>
+<rect x="1297.8" y="814.5" width="74.4" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1335.0" y="828.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Call</text>
+<text x="1335.0" y="840.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[REST internal]</text>
+<rect x="146.7" y="935.5" width="76.5" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="185.0" y="949.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Holds uploads</text>
+<rect x="203.8" y="1269.5" width="92.3" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="250.0" y="1283.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Stores</text>
+<text x="250.0" y="1295.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[S3 or REST/CMIS]</text>
+<rect x="373.0" y="1269.5" width="83.9" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="415.0" y="1283.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Sends</text>
+<text x="415.0" y="1295.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[SMTP, SMS API]</text>
+<rect x="850.4" y="1269.5" width="49.1" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="875.0" y="1283.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Optional</text>
+<text x="875.0" y="1295.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[API]</text>
+<rect x="1076.8" y="1269.5" width="56.5" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1105.0" y="1283.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Calls</text>
+<text x="1105.0" y="1295.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[API or file]</text>
+<rect x="1446.3" y="1100.5" width="117.4" height="69.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1505.0" y="1114.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Submits Form M and</text>
+<text x="1505.0" y="1127.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">referrals; pulls</text>
+<text x="1505.0" y="1140.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">messages</text>
+<text x="1505.0" y="1152.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[Exchange API, outbound</text>
+<text x="1505.0" y="1164.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">only]</text>
+<rect x="1580" y="1230" width="270" height="186" rx="6" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1592" y="1249" font-size="11.5" font-weight="bold" fill="#1a1a1a">Key</text>
+<circle cx="1606" cy="1264" r="5" fill="#2e2e2e"/><rect x="1596" y="1268" width="20" height="12" rx="5" fill="#2e2e2e"/>
+<text x="1632" y="1275" font-size="10.5" fill="#1a1a1a">User</text>
+<rect x="1592" y="1288" width="28" height="18" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1632" y="1301" font-size="10.5" fill="#1a1a1a">Proposed DIALs container</text>
+<rect x="1592" y="1314" width="28" height="18" rx="3" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="1632" y="1327" font-size="10.5" fill="#1a1a1a">Off-the-shelf component</text>
+<rect x="1592" y="1340" width="28" height="18" rx="3" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1632" y="1353" font-size="10.5" fill="#1a1a1a">External system</text>
+<rect x="1592" y="1366" width="28" height="18" rx="3" fill="none" stroke="#666" stroke-dasharray="5 3"/>
+<text x="1632" y="1379" font-size="10.5" fill="#1a1a1a">Boundary or group</text>
+<path d="M1592,1401 L1620,1401" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="1632" y="1405" font-size="10.5" fill="#1a1a1a">Relationship</text>
+<text x="40" y="1484" font-size="10.5" fill="#555555">C4 model, Level 2 · Tentative draft v0.1 · 27 Nov 2026</text>
+</svg>

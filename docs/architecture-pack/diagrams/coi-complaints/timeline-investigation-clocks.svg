@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="640" viewBox="0 0 1700 640" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker></defs>
+<rect width="1700" height="640" fill="#ffffff"/>
+<text x="40" y="44" font-size="21" font-weight="bold" fill="#1a1a1a">Timeline: the clocks on one investigation</text>
+<text x="40" y="68" font-size="12.5" fill="#555555">Days from the clock start. Solid bars are statutory; outlined markers are EACC practice from its user stories.</text>
+<line x1="260.0" y1="130" x2="260.0" y2="520" stroke="#e3e3e3" stroke-width="1"/>
+<text x="260.0" y="122" font-size="11" fill="#555" text-anchor="middle">0</text>
+<line x1="376.7" y1="130" x2="376.7" y2="520" stroke="#e3e3e3" stroke-width="1"/>
+<text x="376.7" y="122" font-size="11" fill="#555" text-anchor="middle">10</text>
+<line x1="493.3" y1="130" x2="493.3" y2="520" stroke="#e3e3e3" stroke-width="1"/>
+<text x="493.3" y="122" font-size="11" fill="#555" text-anchor="middle">20</text>
+<line x1="610.0" y1="130" x2="610.0" y2="520" stroke="#e3e3e3" stroke-width="1"/>
+<text x="610.0" y="122" font-size="11" fill="#555" text-anchor="middle">30</text>
+<line x1="726.7" y1="130" x2="726.7" y2="520" stroke="#e3e3e3" stroke-width="1"/>
+<text x="726.7" y="122" font-size="11" fill="#555" text-anchor="middle">40</text>
+<line x1="843.3" y1="130" x2="843.3" y2="520" stroke="#e3e3e3" stroke-width="1"/>
+<text x="843.3" y="122" font-size="11" fill="#555" text-anchor="middle">50</text>
+<line x1="960.0" y1="130" x2="960.0" y2="520" stroke="#e3e3e3" stroke-width="1"/>
+<text x="960.0" y="122" font-size="11" fill="#555" text-anchor="middle">60</text>
+<line x1="1076.7" y1="130" x2="1076.7" y2="520" stroke="#e3e3e3" stroke-width="1"/>
+<text x="1076.7" y="122" font-size="11" fill="#555" text-anchor="middle">70</text>
+<line x1="1193.3" y1="130" x2="1193.3" y2="520" stroke="#e3e3e3" stroke-width="1"/>
+<text x="1193.3" y="122" font-size="11" fill="#555" text-anchor="middle">80</text>
+<line x1="1310.0" y1="130" x2="1310.0" y2="520" stroke="#e3e3e3" stroke-width="1"/>
+<text x="1310.0" y="122" font-size="11" fill="#555" text-anchor="middle">90</text>
+<line x1="1426.7" y1="130" x2="1426.7" y2="520" stroke="#e3e3e3" stroke-width="1"/>
+<text x="1426.7" y="122" font-size="11" fill="#555" text-anchor="middle">100</text>
+<line x1="1543.3" y1="130" x2="1543.3" y2="520" stroke="#e3e3e3" stroke-width="1"/>
+<text x="1543.3" y="122" font-size="11" fill="#555" text-anchor="middle">110</text>
+<line x1="1660.0" y1="130" x2="1660.0" y2="520" stroke="#e3e3e3" stroke-width="1"/>
+<text x="1660.0" y="122" font-size="11" fill="#555" text-anchor="middle">120</text>
+<text x="240" y="122" font-size="11" fill="#555" text-anchor="end">Day</text>
+<text x="40" y="178" font-size="13" font-weight="bold" fill="#1a1a1a">Investigation</text>
+<text x="40" y="195" font-size="10.5" fill="#555">s.41(3) proviso, s.43(3)</text>
+<text x="40" y="250" font-size="13" font-weight="bold" fill="#1a1a1a">Court extension</text>
+<text x="40" y="267" font-size="10.5" fill="#555">s.43(4)</text>
+<text x="40" y="322" font-size="13" font-weight="bold" fill="#1a1a1a">Suspension, if ordered</text>
+<text x="40" y="339" font-size="10.5" fill="#555">s.43(1)-(2), r.31</text>
+<text x="40" y="394" font-size="13" font-weight="bold" fill="#1a1a1a">Reminders</text>
+<text x="40" y="411" font-size="10.5" fill="#555">EACC U&amp;W story 3</text>
+<text x="40" y="466" font-size="13" font-weight="bold" fill="#1a1a1a">Not-proved letter</text>
+<text x="40" y="483" font-size="10.5" fill="#555">r.30(2)(a)</text>
+<rect x="260.0" y="160" width="1050.0" height="30" fill="#2e2e2e" rx="3"/>
+<text x="785.0" y="180" font-size="11.5" fill="#fff" text-anchor="middle">Investigation must conclude within 90 days</text>
+<line x1="1310.0" y1="154" x2="1310.0" y2="560" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1318.0" y="173" font-size="11" font-weight="bold" fill="#1a1a1a">Day 90: deemed concluded,</text>
+<text x="1318.0" y="187" font-size="11" fill="#1a1a1a">officer resumes duty, unless extended</text>
+<rect x="1310.0" y="232" width="350.0" height="30" fill="#fff" stroke="#1a1a1a" stroke-dasharray="5 3" rx="3"/>
+<text x="1485.0" y="252" font-size="11" fill="#1a1a1a" text-anchor="middle">Period set by the court order</text>
+<text x="960.0" y="252" font-size="11" fill="#555" text-anchor="middle">Application made before day 90; order uploaded as evidence (U&amp;W story 4)</text>
+<rect x="318.3" y="304" width="991.7" height="30" fill="#8a8a8a" rx="3"/>
+<text x="814.2" y="324" font-size="11.5" fill="#fff" text-anchor="middle">Suspended on full pay: at most 90 days</text>
+<circle cx="610.0" cy="391" r="9" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="626.0" y="395" font-size="11" fill="#1a1a1a">Day 30: 60 days left</text>
+<circle cx="960.0" cy="391" r="9" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="976.0" y="395" font-size="11" fill="#1a1a1a">Day 60: 30 days left</text>
+<circle cx="260.0" cy="391" r="9" fill="#1a1a1a"/>
+<text x="276.0" y="395" font-size="11" fill="#1a1a1a">Day 0: advise on suspension</text>
+<rect x="1100.0" y="448" width="163.3" height="30" fill="#fff" stroke="#1a1a1a" stroke-width="2" rx="3"/>
+<text x="1181.7" y="468" font-size="11" fill="#1a1a1a" text-anchor="middle">14 days</text>
+<text x="1088.3" y="468" font-size="11" fill="#555" text-anchor="end">Example: concluded on day 72, not proved, so the letter is due by day 86</text>
+<text x="40" y="580" font-size="11.5" fill="#1a1a1a">Open points: does day 0 mean receipt of the complaint or opening of the investigation? Does "deemed concluded" apply when nobody is suspended? How are days counted (calendar, excluding the first day)?</text>
+<text x="40" y="624" font-size="10.5" fill="#555555">Statutory clocks · Draft v0.2 · 27 Nov 2026 · start event to be confirmed with EACC</text>
+</svg>

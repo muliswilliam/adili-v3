@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1260" viewBox="0 0 2000 1260" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker></defs>
+<rect width="2000" height="1260" fill="#ffffff"/>
+<text x="40" y="44" font-size="21" font-weight="bold" fill="#1a1a1a">Components: the AI gateway (plug and play)</text>
+<text x="40" y="68" font-size="12.5" fill="#555555">C4 Level 3. Services ask for tasks; the gateway picks a provider from configuration. Rules always run; CPU, GPU or approved-service tiers are added without code changes. Arrows to a dashed group apply to each component in it.</text>
+<rect x="40" y="220" width="1440" height="800" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="54" y="994" font-size="13" font-weight="bold" fill="#1a1a1a">AI gateway</text>
+<text x="54" y="1009" font-size="10.5" fill="#555555">[Container: service; the only way out to any model]</text>
+<rect x="60" y="250" width="1400" height="300" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="74" y="524" font-size="13" font-weight="bold" fill="#1a1a1a">Control</text>
+<text x="74" y="539" font-size="10.5" fill="#555555">[Group]</text>
+<rect x="60" y="710" width="1400" height="200" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="74" y="884" font-size="13" font-weight="bold" fill="#1a1a1a">Adapters</text>
+<text x="74" y="899" font-size="10.5" fill="#555555">[Group: one per provider kind]</text>
+<rect x="1560" y="250" width="380" height="520" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="1574" y="744" font-size="13" font-weight="bold" fill="#1a1a1a">Stores</text>
+<text x="1574" y="759" font-size="10.5" fill="#555555">[Group]</text>
+<path d="M235.0,170.0 L235.0,250.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M585.0,170.0 L585.0,250.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M935.0,170.0 L935.0,250.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1285.0,170.0 L1285.0,250.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M760.0,550.0 L760.0,590.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M760.0,670.0 L760.0,710.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M490.0,860.0 L490.0,1090.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M770.0,860.0 L770.0,1090.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1050.0,860.0 L1050.0,1090.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1330.0,860.0 L1330.0,1090.0" fill="none" stroke="#333333" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<path d="M1460.0,400.0 L1560.0,400.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="80" y="90" width="310" height="80" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="235.0" y="128.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">DIALs services</text>
+<text x="235.0" y="142.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Services]</text>
+<rect x="430" y="90" width="310" height="80" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="585.0" y="128.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">COI services</text>
+<text x="585.0" y="142.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Services]</text>
+<rect x="780" y="90" width="310" height="80" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="935.0" y="128.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Prevention service</text>
+<text x="935.0" y="142.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Services]</text>
+<rect x="1130" y="90" width="310" height="80" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1285.0" y="128.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">EACC Core</text>
+<text x="1285.0" y="142.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Services]</text>
+<rect x="80" y="275" width="320" height="105" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="240.0" y="316.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Task registry</text>
+<text x="240.0" y="330.1" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Module]</text>
+<text x="240.0" y="349.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Schemas, minimum tier, fallback, prompts, evals.</text>
+<rect x="425" y="275" width="320" height="105" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="585.0" y="316.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Router</text>
+<text x="585.0" y="330.1" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Module]</text>
+<text x="585.0" y="349.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Task → provider → model, per tenant and data class.</text>
+<rect x="770" y="275" width="320" height="105" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="930.0" y="316.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Data gate</text>
+<text x="930.0" y="330.1" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Module]</text>
+<text x="930.0" y="349.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Which data classes may use which provider.</text>
+<rect x="1115" y="275" width="320" height="105" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1275.0" y="316.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Minimiser</text>
+<text x="1275.0" y="330.1" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Module]</text>
+<text x="1275.0" y="349.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Tokens replace names and ID numbers.</text>
+<rect x="80" y="405" width="320" height="105" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="240.0" y="446.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Validator</text>
+<text x="240.0" y="460.1" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Module]</text>
+<text x="240.0" y="479.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Schemas, grounded numbers, untrusted input.</text>
+<rect x="425" y="405" width="320" height="105" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="585.0" y="446.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Cache</text>
+<text x="585.0" y="460.1" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Module]</text>
+<text x="585.0" y="479.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">By content fingerprint and prompt version.</text>
+<rect x="770" y="405" width="320" height="105" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="930.0" y="446.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Batch queue</text>
+<text x="930.0" y="460.1" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Module]</text>
+<text x="930.0" y="479.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Overnight jobs on CPU tiers.</text>
+<rect x="1115" y="405" width="320" height="105" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1275.0" y="446.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Evaluation harness</text>
+<text x="1275.0" y="460.1" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Module]</text>
+<text x="1275.0" y="479.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Golden sets per task; pass before switching.</text>
+<rect x="80" y="590" width="1360" height="80" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="760.0" y="618.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Provider port</text>
+<text x="760.0" y="632.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Interface]</text>
+<text x="760.0" y="651.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">generate · structured · stream · embed · rerank · classify · OCR; capability flags.</text>
+<rect x="80" y="740" width="260" height="120" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="210.0" y="788.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">rules-only</text>
+<text x="210.0" y="802.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Adapter]</text>
+<text x="210.0" y="821.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">T0: no model.</text>
+<rect x="360" y="740" width="260" height="120" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="490.0" y="788.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">ocr and embeddings</text>
+<text x="490.0" y="802.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Adapter]</text>
+<text x="490.0" y="821.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">T1: CPU.</text>
+<rect x="640" y="740" width="260" height="120" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="770.0" y="788.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">cpu-runtime</text>
+<text x="770.0" y="802.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Adapter]</text>
+<text x="770.0" y="821.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">T2: quantised models on CPU.</text>
+<rect x="920" y="740" width="260" height="120" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1050.0" y="788.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">gpu-runtime</text>
+<text x="1050.0" y="802.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Adapter]</text>
+<text x="1050.0" y="821.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">T3: when GPUs arrive.</text>
+<rect x="1200" y="740" width="260" height="120" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1330.0" y="788.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">approved-service</text>
+<text x="1330.0" y="802.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Adapter]</text>
+<text x="1330.0" y="821.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">T3: only where policy allows.</text>
+<rect x="360" y="1090" width="260" height="100" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="490.0" y="1138.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">OCR and embedding models</text>
+<text x="490.0" y="1152.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: CPU]</text>
+<rect x="640" y="1090" width="260" height="100" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="770.0" y="1138.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">CPU inference server</text>
+<text x="770.0" y="1152.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Quantised open-weight models]</text>
+<rect x="920" y="1090" width="260" height="100" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="1050.0" y="1138.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">GPU inference server</text>
+<text x="1050.0" y="1152.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Later; Kenyan data centre]</text>
+<rect x="1200" y="1090" width="260" height="100" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1330.0" y="1126.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Approved AI service</text>
+<text x="1330.0" y="1140.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="1330.0" y="1159.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Only approved data classes.</text>
+<path d="M1590,300 A160.0,10 0 0,1 1910,300 L1910,400 A160.0,10 0 0,1 1590,400 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M1590,300 A160.0,10 0 0,0 1910,300" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1750.0" y="346.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Model registry</text>
+<text x="1750.0" y="360.6" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: PostgreSQL + files]</text>
+<text x="1750.0" y="379.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Installed models, checksums, licences, passed tasks.</text>
+<path d="M1590,460 A160.0,10 0 0,1 1910,460 L1910,560 A160.0,10 0 0,1 1590,560 Z" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<path d="M1590,460 A160.0,10 0 0,0 1910,460" fill="none" stroke="#555555" stroke-width="1.2"/>
+<text x="1750.0" y="506.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Vector and text index</text>
+<text x="1750.0" y="520.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: PostgreSQL extension]</text>
+<text x="1750.0" y="539.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Embeddings, full text, fingerprints.</text>
+<rect x="1590" y="610" width="320" height="120" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1750.0" y="658.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">audit</text>
+<text x="1750.0" y="672.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Service]</text>
+<text x="1750.0" y="691.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Every call: task, model, version, cost, outcome.</text>
+<rect x="197.8" y="189.5" width="74.4" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="235.0" y="203.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Ask for tasks</text>
+<text x="235.0" y="215.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[REST internal]</text>
+<rect x="580.0" y="195.5" width="10.0" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="585.0" y="209.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle"></text>
+<rect x="930.0" y="195.5" width="10.0" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="935.0" y="209.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle"></text>
+<rect x="1280.0" y="195.5" width="10.0" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1285.0" y="209.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle"></text>
+<rect x="793.3" y="560.5" width="33.3" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="810.0" y="574.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Calls</text>
+<rect x="797.8" y="680.5" width="44.4" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="820.0" y="694.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Selects</text>
+<rect x="470.0" y="1034.5" width="40.1" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="490.0" y="1048.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Runs</text>
+<text x="490.0" y="1060.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTP]</text>
+<rect x="750.0" y="1034.5" width="40.1" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="770.0" y="1048.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Runs</text>
+<text x="770.0" y="1060.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTP]</text>
+<rect x="1030.0" y="1034.5" width="40.1" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1050.0" y="1048.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Runs</text>
+<text x="1050.0" y="1060.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTP]</text>
+<rect x="1306.8" y="1034.5" width="46.4" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1330.0" y="1048.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Calls</text>
+<text x="1330.0" y="1060.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="1487.5" y="364.0" width="45.0" height="32.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1510.0" y="377.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Reads,</text>
+<text x="1510.0" y="390.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">records</text>
+<rect x="1590" y="830" width="270" height="186" rx="6" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1602" y="849" font-size="11.5" font-weight="bold" fill="#1a1a1a">Key</text>
+<rect x="1602" y="862" width="28" height="18" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1642" y="875" font-size="10.5" fill="#1a1a1a">Proposed component</text>
+<rect x="1602" y="888" width="28" height="18" rx="3" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="1642" y="901" font-size="10.5" fill="#1a1a1a">Off-the-shelf runtime or store</text>
+<rect x="1602" y="914" width="28" height="18" rx="3" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1642" y="927" font-size="10.5" fill="#1a1a1a">External service</text>
+<rect x="1602" y="940" width="28" height="18" rx="3" fill="none" stroke="#666" stroke-dasharray="5 3"/>
+<text x="1642" y="953" font-size="10.5" fill="#1a1a1a">Boundary or group</text>
+<path d="M1602,975 L1630,975" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="1642" y="979" font-size="10.5" fill="#1a1a1a">Relationship</text>
+<path d="M1602,1001 L1630,1001" stroke="#333333" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="1642" y="1005" font-size="10.5" fill="#1a1a1a">Only where policy allows</text>
+<text x="40" y="1244" font-size="10.5" fill="#555555">C4 model, Level 3 · Tentative draft v0.1 · 28 Nov 2026</text>
+</svg>

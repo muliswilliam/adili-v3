@@ -1,0 +1,2302 @@
+<title>Adili v3 Architecture Pack</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* Layout: a fixed contents rail on the left, one reading column on the right; diagrams sit on white paper in both themes. */
+:root {
+  --bg: #f6f7f8; --surface: #ffffff; --fg: #1b2228; --muted: #5a6670; --line: #d9dee2;
+  --accent: #1f5566; --accent-soft: #e3eef1; --paper: #ffffff; --code-bg: #eef1f3;
+  --f-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --rail: 280px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171b; --surface: #1a2126; --fg: #e4e9ec; --muted: #9aa7b0; --line: #2c363d;
+  --accent: #8cc3d3; --accent-soft: #1f3138; --paper: #ffffff; --code-bg: #222b31; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12171b; --surface: #1a2126; --fg: #e4e9ec; --muted: #9aa7b0; --line: #2c363d;
+  --accent: #8cc3d3; --accent-soft: #1f3138; --paper: #ffffff; --code-bg: #222b31; color-scheme: dark }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--f-body); }
+a { color: var(--accent); text-underline-offset: 2px }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.shell { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); min-height: 100vh }
+nav.rail { position: sticky; top: env(safe-area-inset-top, 0px); align-self: start; height: 100vh; overflow-y: auto;
+  border-right: 1px solid var(--line); background: var(--surface);
+  padding-block: 28px 40px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: 18px }
+.brand { font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; line-height: 1.25; margin: 0 0 4px }
+.brand-sub { color: var(--muted); font-size: .8rem; margin: 0 0 24px }
+nav ol, nav ul { list-style: none; margin: 0; padding: 0 }
+nav .top { display: block; padding: 7px 10px; border-radius: 6px; color: var(--fg); text-decoration: none; font-weight: 500 }
+nav .top:hover { background: var(--accent-soft) }
+nav .top[aria-current="page"] { background: var(--accent-soft); color: var(--accent) }
+nav .sub { display: none; margin: 2px 0 10px 10px; border-left: 1px solid var(--line) }
+nav .sub.open { display: block }
+nav .sub a { display: block; padding: 3px 10px; font-size: .82rem; color: var(--muted); text-decoration: none; line-height: 1.35 }
+nav .sub a:hover { color: var(--accent) }
+main { padding-block: 40px 96px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); min-width: 0 }
+.page { max-width: 1020px; margin: 0 auto }
+.page > p, .page > ul, .page > ol, .page li { max-width: 74ch }
+h1, h2, h3 { text-wrap: balance; line-height: 1.25 }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: 2.3rem; margin: 4px 0 12px }
+h2 { font-family: var(--f-display); font-weight: 600; font-size: 1.55rem; margin: 2.4em 0 .6em; padding-top: .6em; border-top: 1px solid var(--line) }
+h3 { font-size: 1.12rem; font-weight: 600; margin: 1.8em 0 .5em }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; color: var(--muted); margin: 0; font-weight: 500 }
+.lede { font-size: 1.15rem; color: var(--fg); max-width: 66ch }
+.source { color: var(--muted); font-size: .85rem }
+.path, code { font-family: var(--f-mono); font-size: .86em }
+code { background: var(--code-bg); padding: .08em .35em; border-radius: 4px }
+pre { background: var(--code-bg); padding: 14px 16px; border-radius: 6px; overflow-x: auto; font-size: .85rem; line-height: 1.5 }
+pre code { background: none; padding: 0 }
+span.path { border-bottom: 1px dotted var(--muted); cursor: help }
+.table-wrap { overflow-x: auto; margin: 1em 0 1.4em; border: 1px solid var(--line); border-radius: 6px; background: var(--surface) }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line) }
+th { font-weight: 600; background: var(--accent-soft); white-space: nowrap }
+tr:last-child td { border-bottom: 0 }
+.facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 28px 0 8px }
+.facts div { display: grid }
+.facts dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted) }
+.facts dd { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 1.9rem; font-variant-numeric: tabular-nums }
+.decisions { padding: 0; list-style: none; display: grid; gap: 14px }
+.decisions li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; max-width: none }
+.decisions time { font-family: var(--f-mono); font-size: .82rem; color: var(--muted); padding-top: 3px }
+.decisions p { margin: 0 }
+.guide li { margin-bottom: 6px }
+.fig { margin: 1.4em 0 1.8em }
+.fig-open { display: block; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); cursor: zoom-in }
+.fig-open img { display: block; margin: 0 auto; max-height: 720px; width: auto; max-width: 100% }
+figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px }
+figcaption .hint { margin-left: 8px; opacity: .8 }
+h2 .count { font-family: var(--f-body); font-size: .85rem; color: var(--muted); font-weight: 500; margin-left: 6px }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px }
+.card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden }
+.thumb { border: 0; border-bottom: 1px solid var(--line); background: var(--paper); height: 170px; padding: 10px; cursor: zoom-in; display: grid; place-items: center }
+.thumb img { max-height: 150px; max-width: 100%; object-fit: contain }
+.card-body { padding: 12px 14px 14px; display: grid; gap: 4px }
+.card h3 { margin: 0; font-size: .98rem }
+.kind { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 600 }
+.ctx { font-size: .8rem; line-height: 1.35 }
+.wbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 20px }
+.wb { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 16px 18px; min-width: 0 }
+.wb h3 { margin: 0 }
+.wb .big { font-family: var(--f-display); font-size: 1.8rem; font-weight: 700; margin: 4px 0 0 }
+.wb .big span { font-family: var(--f-body); font-size: .9rem; font-weight: 400; color: var(--muted) }
+.wb .path { color: var(--muted); font-size: .75rem; word-break: break-all; margin: 2px 0 10px }
+.epics { list-style: none; padding: 0; margin: 0; font-size: .86rem }
+.epics li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line) }
+.epics .code { font-family: var(--f-mono); color: var(--muted); font-size: .8rem }
+.epics .n { font-variant-numeric: tabular-nums; color: var(--muted) }
+.viewer { position: fixed; inset: 0; z-index: 50; background: rgba(10, 14, 17, .86); display: grid; grid-template-rows: auto minmax(0, 1fr) }
+.viewer-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--surface); color: var(--fg);
+  padding-block: calc(10px + env(safe-area-inset-top, 0px)) 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.viewer-bar strong { margin-right: auto; font-weight: 600 }
+.viewer-bar button { font: inherit; font-size: .85rem; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer }
+.viewer-bar button[aria-pressed="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent) }
+.viewer-stage { overflow: auto; padding: 20px }
+.viewer-stage img { display: block; margin: 0 auto; background: var(--paper); padding: 16px; border-radius: 4px }
+.viewer-stage.fit img { max-width: 100%; max-height: 100%; object-fit: contain }
+.viewer-stage.fit { display: grid; place-items: center }
+.menu-btn { display: none }
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr) }
+  nav.rail { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding-block: 16px }
+  nav.rail .links { display: none } nav.rail.open .links { display: block }
+  .menu-btn { display: inline-block; font: inherit; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg) }
+  .brand-row { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+  .brand-sub { margin-bottom: 8px }
+  h1 { font-size: 1.8rem }
+  .decisions li { grid-template-columns: minmax(0, 1fr); gap: 2px }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+</style>
+
+<div class="shell">
+  <nav class="rail" aria-label="Contents">
+    <div class="brand-row"><div><p class="brand">Adili v3 architecture</p>
+    <p class="brand-sub">Draft for review · 30 Nov 2026</p></div>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false">Contents</button></div>
+    <ol class="links"><li><a class="top" href="#overview" data-nav="overview">Overview</a></li><li><a class="top" href="#coi" data-nav="coi">COI and prevention</a></li><li><a class="top" href="#dials" data-nav="dials">DIALs (tentative)</a></li><li><a class="top" href="#ai" data-nav="ai">AI layer</a></li><li><a class="top" href="#diagrams" data-nav="diagrams">Diagram catalogue</a><ol class="sub" data-sub="diagrams"><li><a href="#diagrams-coi-complaints">COI complaints, investigations and correspondence</a></li><li><a href="#diagrams-coi-registers">COI declarations and registers</a></li><li><a href="#diagrams-prevention">Corruption prevention</a></li><li><a href="#diagrams-dials">DIALs (tentative)</a></li><li><a href="#diagrams-ai">AI layer</a></li></ol></li><li><a class="top" href="#stories" data-nav="stories">User stories</a></li><li><a class="top" href="#workshop" data-nav="workshop">Workshop review</a></li></ol>
+  </nav>
+  <main id="main">
+    
+<section class="page" id="overview" data-page>
+  <p class="eyebrow">Adili Online v3 · EACC · UNODC PLEAD II</p>
+  <h1>Architecture pack</h1>
+  <p class="lede">The working architecture for the COI system (complaints, investigations, declarations and
+  registers), corruption prevention, DIALs and the shared AI layer, with every diagram in one place. All of it is
+  draft and open for review. Architecture v2.1 still governs the DIALs build.</p>
+  <dl class="facts">
+    <div><dt>Diagrams</dt><dd>33</dd></div>
+    <div><dt>User stories</dt><dd>456</dd></div>
+    <div><dt>Updated</dt><dd>30 Nov 2026</dd></div>
+  </dl>
+
+  <h2 id="overview-systems">The systems at a glance</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>System</th><th>Who uses it</th><th>Deployment</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#coi">COI complaints and investigations</a></td><td>Complainants, reporting authorities,
+      EACC</td><td>Multi-tenant; standalone for some Commissions to be confirmed</td><td>Draft v0.3</td></tr>
+      <tr><td><a href="#coi-54-registers-coi-declarations-and-registers">COI declarations and registers</a></td>
+      <td>Public officers, reporting entities, the public (inspection), EACC</td><td>Each reporting entity is a
+      tenant</td><td>New, 30 Nov</td></tr>
+      <tr><td><a href="#coi-52-prevention">Corruption prevention</a></td><td>EACC Preventive Services and the
+      institutions they work with</td><td>EACC multi-tenant; organisations are tenants</td><td>Draft v0.3</td></tr>
+      <tr><td><a href="#dials">DIALs</a></td><td>Declarants, Responsible Commissions, EACC</td><td>Multi-tenant,
+      deployable standalone to one client</td><td>Tentative</td></tr>
+      <tr><td>EACC Core</td><td>EACC</td><td>Standalone; receives items through the exchange API and never calls
+      in</td><td>Governed by v2.1</td></tr>
+      <tr><td><a href="#ai">AI layer</a></td><td>All of the above</td><td>Works with no GPU; models change by
+      configuration</td><td>Tentative</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="overview-decisions">Decisions so far</h2>
+  <ol class="decisions">
+    <li><time>27 Nov 2026</time><p><b>EACC's EDRMS (Alfresco) is the store of record for every file.</b> Only the
+    documents service touches files; nothing goes to a cloud object store in production.</p></li>
+    <li><time>28 Nov 2026</time><p><b>DIALs is one multi-tenant system that can also be deployed standalone to one
+    client.</b> EACC Core is a separate standalone system. Decided by the Lead Architect.</p></li>
+    <li><time>28 Nov 2026</time><p><b>No email intake.</b> All applications and submissions are made and tracked
+    online, per cycle and quarter.</p></li>
+    <li><time>28 Nov 2026</time><p><b>AI is plug and play.</b> Every feature works with rules alone, improves on CPU
+    models, and moves to a GPU or an approved service by configuration only.</p></li>
+    <li><time>30 Nov 2026</time><p><b>Each system keeps its own list of organisations for now.</b> Reporting
+    entities and Responsible Commissions keep changing. Each list carries identifiers (KRA PIN, EACC file number)
+    so they can be matched later.</p></li>
+  </ol>
+
+  <h2 id="overview-reading">How to read this pack</h2>
+  <ul class="guide">
+    <li><b>Start with the diagram catalogue</b> if you want the picture first. Each diagram links to the section that
+    explains it.</li>
+    <li><b>Diagrams use the C4 model</b>, in black and white: context, containers, components, then flows,
+    lifecycles, data models and deployment. A bold outline with a NEW tag is new in this scope.</li>
+    <li><b>Every data model shows its audit columns</b> (who created or changed a row, and when) in grey under a
+    line.</li>
+    <li><b>Points marked "To confirm"</b> and the open-question lists at the end of each document need EACC or the
+    Lead Architect.</li>
+  </ul>
+</section>
+
+    <section class="page doc" id="coi" data-page hidden><p class="eyebrow">COI and prevention</p><h1>Adili Online v3: complaints, investigations, reviews and advisories</h1><p class="source">Source: <span class="path">DOCS/complaints-reviews/architecture/ARCHITECTURE.md</span></p>
+<p><strong>Solution architecture, draft v0.3, 30 Nov 2026</strong> (v0.3 adds COI declarations and registers, section 5.4; v0.2 rewrote prevention, 27 Nov; v0.1 was 25 Nov). Covers TOR items 3.2 to 3.7. The new modules sit on the
+shared Adili platform (identity, documents, workflow, messaging, audit, reporting) that DIALs also runs on, and every
+platform decision this document relies on is stated here in full. Nothing here is built yet. Points marked
+<strong>To confirm</strong> need EACC or the Lead Architect.</p>
+<p>How to read it: sections 1 to 3 are the big picture, 4 and 5 go inside the services, and 6 onwards are the detail
+the developers need (data, clocks, allocation, security, APIs, deployment). Plain-language background on the law
+and processes is in <span class="path" title="In the repository: DOCS/research/TOR_COMPLAINTS_INVESTIGATIONS_REVIEWS.md">the briefing note</span> (Part A).</p>
+<h2 id="coi-1-scope-and-drivers">1. Scope and drivers</h2>
+<p><strong>What we are adding to Adili Online v3:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What it does</th>
+<th>Legal or process source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complaints and investigations</td>
+<td>Intake, Form N register, triage, investigation, findings, outcome letters, EACC decision, ICMS hand-off</td>
+<td>COI Act s.41–44; Regs r.26–32; EACC U&amp;W stories 1–8</td>
+</tr>
+<tr>
+<td>Secure correspondence</td>
+<td>Confidential threads between investigators and officers or complainants; legal export</td>
+<td>s.41(5)–(6), s.46; r.30(2)–(3)</td>
+</tr>
+<tr>
+<td>System reviews and advisories</td>
+<td>Reviews of institutions, advisories, one recommendation register, implementation tracking</td>
+<td>EACC Act s.11(1)(g), (i) and s.13(2) as EACC letters cite them (lettering to confirm, Q-P18); Review App. IV</td>
+</tr>
+<tr>
+<td>Allocation and segregation of duties</td>
+<td>Who gets a case; who may approve; break-glass</td>
+<td>TOR 3.6</td>
+</tr>
+<tr>
+<td>Timeline engine</td>
+<td>90-day and 14-day clocks, reminders, escalations, overdue indicators</td>
+<td>s.41(3), s.43; r.30(2); U&amp;W story 3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Out of scope:</strong> declarations (DIALs; already on the platform), EACC's criminal investigations (they stay in ICMS), the
+Performance Contracting submissions (not in the TOR; section 17 shows how they could plug in later).</p>
+<p><strong>Quality drivers, in priority order:</strong></p>
+<ol>
+<li><strong>Confidentiality.</strong> A complainant's identity must never reach the subject or anyone not on the case (s.46, r.28).</li>
+<li><strong>Evidential integrity.</strong> Records may end up in court: every change and every view is provable.</li>
+<li><strong>Statutory timeliness.</strong> Nobody should miss the 90-day limit by accident.</li>
+<li><strong>Segregation of duties.</strong> No one investigates and approves the same case, or touches a case about themselves.</li>
+<li><strong>Scale of tenants.</strong> The acting body is the reporting authority; there may be thousands of them.</li>
+</ol>
+<h2 id="coi-2-principles">2. Principles</h2>
+<p>Platform principles, kept unchanged:</p>
+<ul>
+<li><strong>Law as the spec:</strong> every rule traces to a section, regulation or EACC story.</li>
+<li><strong>Each service owns its data;</strong> services talk by REST (ask), events (announce) or Temporal (long processes).</li>
+<li><strong>Configuration over code:</strong> periods, reminders and approval chains are versioned policy data; a case keeps the version that applied when it started.</li>
+<li><strong>Everything is evidence:</strong> writes and sensitive reads are audited, and the audit trail is hash-chained so tampering shows.</li>
+<li><strong>API-first:</strong> our apps use the same APIs that federated systems use.</li>
+</ul>
+<p>Added for this scope:</p>
+<ul>
+<li><strong>One register for everyone.</strong> The RA and EACC write to the same complaint register, so the "first receiver
+  investigates" rule (r.27(1)) and duplicate checks need no cross-system sync.</li>
+<li><strong>Case-owned conversations.</strong> A correspondence thread always belongs to one case; the case decides who may read it.</li>
+<li><strong>Evidence is immutable.</strong> Files are never replaced; corrections are new items with a reason.</li>
+<li><strong>People decide, the system reminds.</strong> The platform drafts, counts days and escalates; named officers decide.</li>
+</ul>
+<h2 id="coi-3-system-context-c4-level-1">3. System context (C4 level 1)</h2>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-complaints/c1-system-context.svg" data-title="System context" aria-label="Open System context full size"><img src="diagrams/coi-complaints/c1-system-context.svg" alt="System context" loading="lazy"></button><figcaption>System context <span class="hint">Click to enlarge</span></figcaption></figure>
+<p>Seven kinds of users and four outside systems. The <strong>public</strong> (complainants, subject officers) use the portal; <strong>staff</strong>
+of RAs, RCs, institutions and EACC use the console. ICMS is where EACC's own criminal investigations continue.
+Federated bodies with their own case systems connect by API, the same way Commissions with their own declaration
+systems connect for DIALs.</p>
+<h2 id="coi-4-containers-c4-level-2">4. Containers (C4 level 2)</h2>
+<h3 id="coi-41-the-new-modules-and-their-users">4.1 The new modules and their users</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-complaints/c2a-containers-modules.svg" data-title="Containers 1" aria-label="Open Containers 1 full size"><img src="diagrams/coi-complaints/c2a-containers-modules.svg" alt="Containers 1" loading="lazy"></button><figcaption>Containers 1 <span class="hint">Click to enlarge</span></figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Container</th>
+<th>Status</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>complaints</code></td>
+<td>New</td>
+<td>Complaint intake and Form N register, triage, jurisdiction and duplicate guard, investigation, findings, outcome, EACC decision, ICMS hand-off</td>
+</tr>
+<tr>
+<td><code>correspondence</code></td>
+<td>New</td>
+<td>Secure case threads, append-only messages, receipts, retention and legal export. Usable by DIALs clarifications too</td>
+</tr>
+<tr>
+<td><code>prevention</code></td>
+<td>New</td>
+<td>PC indicator (cycles, submissions, feedback, scoring), engagements (examinations, risk assessments, programme monitoring, visits, follow-ups, empowerment), one recommendation register, implementation matrices, general advisories. Full view: section 5.2</td>
+</tr>
+<tr>
+<td><code>registers</code></td>
+<td>New</td>
+<td>COI declarations (Forms A, B, E, G, J, outside employment, permission requests), rule checks, processing and decisions, the statutory registers (Forms C, D, F, H, I), public inspection, Form L. Full view: section 5.4</td>
+</tr>
+<tr>
+<td>Public portal, staff console</td>
+<td>Extended</td>
+<td>New screens; same BFF pattern (tokens stay server-side)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="coi-42-the-shared-core">4.2 The shared core</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-complaints/c2b-containers-shared-core.svg" data-title="Containers 2" aria-label="Open Containers 2 full size"><img src="diagrams/coi-complaints/c2b-containers-shared-core.svg" alt="Containers 2" loading="lazy"></button><figcaption>Containers 2 <span class="hint">Click to enlarge</span></figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Shared container</th>
+<th>What we reuse</th>
+<th>What we add</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>directory</code></td>
+<td>Tenants, org tree, people, roles, versioned policy</td>
+<td>RA mapping for every RE; allocation pools; new statutory periods</td>
+</tr>
+<tr>
+<td><code>documents</code></td>
+<td>Quarantine, scan, signed PDFs with QR; the only service that touches files</td>
+<td>Custody hash on upload; EDRMS adapter, as EACC's EDRMS is the store of record (section 4.3); export bundles</td>
+</tr>
+<tr>
+<td>Temporal</td>
+<td>Durable timers, workflows</td>
+<td>New workflows (section 9)</td>
+</tr>
+<tr>
+<td>RabbitMQ</td>
+<td>Outbox → topic exchange</td>
+<td>New event types (section 15)</td>
+</tr>
+<tr>
+<td><code>integration-gateway</code></td>
+<td>IPRS adapter; ICMS adapter (already pushes DIALs referrals)</td>
+<td>ICMS hand-off for complaint inquiries; "COI inquiries" list lookup</td>
+</tr>
+<tr>
+<td><code>notifications</code>, <code>audit</code></td>
+<td>Unchanged</td>
+<td>New templates and audit actions</td>
+</tr>
+<tr>
+<td><code>reporting</code></td>
+<td>Read models, dashboards</td>
+<td>Register views, overdue indicators, recommendation status</td>
+</tr>
+<tr>
+<td>DIALs <code>review</code></td>
+<td>Unchanged</td>
+<td>Sends approved referrals to EACC (<code>referral.sent.v1</code>)</td>
+</tr>
+<tr>
+<td><code>reporting</code> (EACC intake)</td>
+<td>Already receives DIALs referral packages and pushes them to ICMS (<code>referral.icms-pushed.v1</code>, <code>.icms-registered.v1</code>, <code>.icms-push-failed.v1</code>)</td>
+<td><strong>Decide:</strong> one EACC staging queue for DIALs referrals and complaint results (see section 20)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="coi-43-document-store-eaccs-edrms">4.3 Document store: EACC's EDRMS</h3>
+<p><strong>Decided (27 Nov 2026):</strong> EACC's electronic document and records management system (EDRMS), Alfresco, is the store
+of record for every file the new modules hold: complaint attachments, evidence, letters, reports, implementation
+matrices and minutes, both while a case is live and after it closes. There is no separate S3 object store in
+production.</p>
+<p>How it works:</p>
+<ul>
+<li><strong>One way in.</strong> Only the <code>documents</code> service reads or writes files, through an EDRMS adapter (Alfresco REST API or
+  CMIS, <strong>to confirm</strong>). Every other service holds a document ID, never a storage path.</li>
+<li><strong>Integrity stays in Adili.</strong> Virus scanning, SHA-256 fingerprints, custody events, signing and QR verification all
+  happen in Adili. A file read back from the EDRMS is checked against its fingerprint, so the chain of custody does not
+  depend on trusting the store.</li>
+<li><strong>Quarantine first.</strong> Uploads wait on a small local volume until the scan is clean. Unscanned files never reach the
+  EDRMS. The volume is emptied after each scan.</li>
+<li><strong>Write once.</strong> Each file is declared a record in the EDRMS (Alfresco Records Management) so it cannot be changed or
+  deleted; a correction is a new version linked to the original. If Records Management is not installed, Adili
+  falls back to a locked folder with no delete rights for its service account, plus its own fingerprint checks.</li>
+<li><strong>Metadata on every file:</strong> case or engagement reference, document type, classification, retention class,
+  fingerprint and uploader, stored as properties on the EDRMS node. EACC's records staff can find and manage Adili
+  files with their usual tools, and retention runs in the EDRMS.</li>
+<li><strong>Access.</strong> Adili uses one service account per environment. Users never open files in the EDRMS directly, so case
+  access rules and the access log stay in Adili. EACC records staff see Adili files through EDRMS permissions that
+  EACC ICT sets for their role.</li>
+<li><strong>If the EDRMS is unavailable,</strong> uploads stay in quarantine and are written when it is back (a Temporal workflow
+  retries), and reading a file shows a clear "document store unavailable" message. Nothing is lost.</li>
+<li><strong>Development and tests</strong> run against a local Alfresco Community Edition container, so the integration is tested
+  from the first sprint. The adapter keeps an in-memory version for unit tests.</li>
+</ul>
+<p><strong>To confirm with EACC ICT:</strong> Alfresco version and edition, whether Records Management is installed, API access (REST or
+CMIS), capacity and growth for evidence (scans, audio and video), performance, and backup and disaster recovery.</p>
+<h2 id="coi-5-components-c4-level-3">5. Components (C4 level 3)</h2>
+<h3 id="coi-51-complaints">5.1 complaints</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-complaints/c3-components-complaints.svg" data-title="Components complaints" aria-label="Open Components complaints full size"><img src="diagrams/coi-complaints/c3-components-complaints.svg" alt="Components complaints" loading="lazy"></button><figcaption>Components complaints <span class="hint">Click to enlarge</span></figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intake API</td>
+<td>Public (portal), staff (console) and partner (OAuth2 client credentials) callers; <code>Idempotency-Key</code> on every POST</td>
+</tr>
+<tr>
+<td>Intake and register</td>
+<td>Tags legal basis and source; writes the Form N entry in the same transaction as the complaint</td>
+</tr>
+<tr>
+<td>Jurisdiction and duplicate guard</td>
+<td>Runs at intake and before an investigation opens. Rules: r.27(1) first receiver; r.27(2) RA or senior subject goes to EACC; similar open case for the same subject; ICMS "COI inquiries" list (U&amp;W integration)</td>
+</tr>
+<tr>
+<td>Triage</td>
+<td>Outcomes: more information, decline (s.42 grounds), accept, transfer, refer to EACC. Declines need a second officer</td>
+</tr>
+<tr>
+<td>Allocation</td>
+<td>Section 10</td>
+</tr>
+<tr>
+<td>Investigation</td>
+<td>Diary, summons, representations, suspension, court extension, evidence</td>
+</tr>
+<tr>
+<td>Findings and outcome</td>
+<td>Report per r.30(1); proved or not; letters; r.30(4) actions; approver ≠ drafter</td>
+</tr>
+<tr>
+<td>EACC review and decision</td>
+<td>Staging queue for RA results (r.27(3)); clarification loop; close, advise, investigate further (r.27(4)), refer to ICMS, s.44 recommendations</td>
+</tr>
+<tr>
+<td>ICMS hand-off</td>
+<td>Builds the inquiry file; tracks acknowledgement; retries through the gateway</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="coi-52-prevention">5.2 prevention</h3>
+<p>Rewritten on 27 Nov 2026 from a sample of EACC's prevention documents (the prevention workbook lists them). EACC's
+prevention work follows three patterns, and one service carries all three:</p>
+<ol>
+<li><strong>The PC corruption prevention indicator.</strong> About 500 institutions shared among about 15 officers. Each cycle,
+   institutions submit procedures, a risk assessment and a mitigation plan, then a progress report every quarter
+   with signed committee minutes. Officers review and send feedback letters, and a mechanical score follows.</li>
+<li><strong>Deep reviews.</strong> Systems examinations, county risk assessments and programme monitoring share one process:
+   notice, fieldwork, findings by functional area, report, the institution's implementation matrix, monitoring and,
+   sometimes years later, a follow-up that marks each recommendation implemented, partly or not.</li>
+<li><strong>Advisories.</strong> General advisories go to a class of institutions, and some require a plan and quarterly reports,
+   which then run like the PC loop.</li>
+</ol>
+<p><strong>Containers and infrastructure.</strong> Everything prevention calls or runs on, including identity, secrets,
+workflow, messaging, audit, reporting, and the outside systems (EACC's EDRMS, EACC HR, the government PC evaluation
+unit, email and SMS):</p>
+<figure class="fig"><button class="fig-open" data-src="diagrams/prevention/prev-c2-containers.svg" data-title="Prevention containers" aria-label="Open Prevention containers full size"><img src="diagrams/prevention/prev-c2-containers.svg" alt="Prevention containers" loading="lazy"></button><figcaption>Prevention containers <span class="hint">Click to enlarge</span></figcaption></figure>
+<p><strong>Components:</strong></p>
+<figure class="fig"><button class="fig-open" data-src="diagrams/prevention/prev-c3-components.svg" data-title="Components prevention" aria-label="Open Components prevention full size"><img src="diagrams/prevention/prev-c3-components.svg" alt="Components prevention" loading="lazy"></button><figcaption>Components prevention <span class="hint">Click to enlarge</span></figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Institutions and portfolios</td>
+<td>Prevention's view of the shared institution register: officer portfolios and cover (PV01)</td>
+</tr>
+<tr>
+<td>PC cycles and rules</td>
+<td>One record per cycle: guidelines, weights, deadlines, templates and the scoring rules (PV02)</td>
+</tr>
+<tr>
+<td>Submissions</td>
+<td>Procedures, risk assessment (score = probability × impact), mitigation plan, quarterly report pre-filled from the plan, committee minutes; versioned (PV03, PV04)</td>
+</tr>
+<tr>
+<td>Review and feedback</td>
+<td>Checklist, advice, resubmission requests; letters approved by the Director (PV05)</td>
+</tr>
+<tr>
+<td>Scoring</td>
+<td>Applies the cycle's rules to received dates and minutes; adjustments need a second officer (PV06)</td>
+</tr>
+<tr>
+<td>Engagements</td>
+<td>One record type for examinations, risk assessments, programme monitoring, assessment visits, follow-ups and empowerment: plan, team, fieldwork (PV07, PV08, PV10, PV12)</td>
+</tr>
+<tr>
+<td>Findings and reports</td>
+<td>Observation, risk, recommendation to a named role; review chain; report generated from the record (PV08)</td>
+</tr>
+<tr>
+<td>Recommendation register</td>
+<td>One register for engagements, visits, advisories and complaints' s.44 recommendations (PV09)</td>
+</tr>
+<tr>
+<td>Implementation tracking</td>
+<td>Matrix rounds, progress with evidence, verification, overdue and escalation (PV09)</td>
+</tr>
+<tr>
+<td>Advisories and directives</td>
+<td>Recipients chosen by category; plan-and-report obligations; government circulars (PV11, PV13)</td>
+</tr>
+<tr>
+<td>Letter composer</td>
+<td>Templates, standard paragraphs, references from file numbers, signatories, batches (PV14)</td>
+</tr>
+<tr>
+<td>Template importer</td>
+<td>Optional: reads institutions' Word or Excel templates through ai-gateway (Q-P04)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="coi-53-correspondence">5.3 correspondence</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-complaints/c3-components-correspondence.svg" data-title="Components correspondence" aria-label="Open Components correspondence full size"><img src="diagrams/coi-complaints/c3-components-correspondence.svg" alt="Components correspondence" loading="lazy"></button><figcaption>Components correspondence <span class="hint">Click to enlarge</span></figcaption></figure>
+<p>The service never decides on its own who may read a thread. It asks the owning service (complaints or prevention),
+which knows the case, its team and its parties.</p>
+<h3 id="coi-54-registers-coi-declarations-and-registers">5.4 registers (COI declarations and registers)</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-registers/reg-c2-containers.svg" data-title="Containers registers" aria-label="Open Containers registers full size"><img src="diagrams/coi-registers/reg-c2-containers.svg" alt="Containers registers" loading="lazy"></button><figcaption>Containers registers <span class="hint">Click to enlarge</span></figcaption></figure>
+<p>Stories: <code>stories/Adili_v3_COI_Registers_User_Stories.xlsx</code> (R01–R12). Each reporting entity is a tenant and keeps
+its own registers.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forms</td>
+<td>One <code>declaration</code> table for every form; the form's fields sit in a versioned schema, so a form change is data, not a migration</td>
+</tr>
+<tr>
+<td>Rule checks</td>
+<td>Deadlines (48 hours, 7, 14, 30 and 60 days), the KES 20,000 limit and "twice a year from one giver" (r.8, r.12), the 10% securities threshold (r.17), late flags. Rules flag; people decide</td>
+</tr>
+<tr>
+<td>Processing and decisions</td>
+<td>Receive → recommend → decide, with segregation (the recommender cannot decide), letters for signature, directions with due dates</td>
+</tr>
+<tr>
+<td>Registers</td>
+<td>Entries are written from decisions, never typed twice, never deleted; a correction supersedes. Forms C, D, F, H, I are views over <code>register_entry</code></td>
+</tr>
+<tr>
+<td>Inspection</td>
+<td>Written requests, the seven-day reply, a public copy that hides closed fields</td>
+</tr>
+<tr>
+<td>Form L</td>
+<td>Drafted from the registers and from <code>complaints</code> (Part III); confirmed and filed</td>
+</tr>
+<tr>
+<td>Exchange client</td>
+<td>Sends recusals (60 days), Form G copies, advisory requests, flags and Form L to EACC Core; pulls EACC's replies. EACC never calls in, and never receives the full registers</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Organisations.</strong> The registers service keeps its own list of reporting entities. Prevention and DIALs keep their
+own lists; each carries identifiers (KRA PIN, EACC file number) so they can be matched later.</p>
+<h2 id="coi-6-key-flows-dynamic-views">6. Key flows (dynamic views)</h2>
+<h3 id="coi-61-a-complaint-is-lodged-online">6.1 A complaint is lodged online</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-complaints/dyn-1-complaint-intake.svg" data-title="Dynamic intake" aria-label="Open Dynamic intake full size"><img src="diagrams/coi-complaints/dyn-1-complaint-intake.svg" alt="Dynamic intake" loading="lazy"></button><figcaption>Dynamic intake <span class="hint">Click to enlarge</span></figcaption></figure>
+<p>Steps 6 and 7: the workflow is started inside the database transaction, so a complaint
+never exists without its clock, and the outbox guarantees the acknowledgement and audit record are never lost.</p>
+<h3 id="coi-62-an-ra-concludes-and-eacc-refers-to-icms">6.2 An RA concludes and EACC refers to ICMS</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-complaints/dyn-2-result-to-icms.svg" data-title="Dynamic result" aria-label="Open Dynamic result full size"><img src="diagrams/coi-complaints/dyn-2-result-to-icms.svg" alt="Dynamic result" loading="lazy"></button><figcaption>Dynamic result <span class="hint">Click to enlarge</span></figcaption></figure>
+<h3 id="coi-63-one-quarter-of-the-pc-indicator">6.3 One quarter of the PC indicator</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/prevention/prev-dyn-1-pc-quarter.svg" data-title="Dynamic PC quarter" aria-label="Open Dynamic PC quarter full size"><img src="diagrams/prevention/prev-dyn-1-pc-quarter.svg" alt="Dynamic PC quarter" loading="lazy"></button><figcaption>Dynamic PC quarter <span class="hint">Click to enlarge</span></figcaption></figure>
+<p>The received date written in step 5 is what scoring uses. Letters in step 9 are approved as a batch, as EACC does
+today (eight feedback letters went out on one day in the sample).</p>
+<h3 id="coi-64-a-systems-examination-from-plan-to-follow-up">6.4 A systems examination, from plan to follow-up</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/prevention/prev-dyn-2-examination.svg" data-title="Dynamic examination" aria-label="Open Dynamic examination full size"><img src="diagrams/prevention/prev-dyn-2-examination.svg" alt="Dynamic examination" loading="lazy"></button><figcaption>Dynamic examination <span class="hint">Click to enlarge</span></figcaption></figure>
+<h2 id="coi-7-lifecycles-state-machines">7. Lifecycles (state machines)</h2>
+<h3 id="coi-71-complaint-and-investigation">7.1 Complaint and investigation</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-complaints/state-complaint-lifecycle.svg" data-title="Complaint lifecycle" aria-label="Open Complaint lifecycle full size"><img src="diagrams/coi-complaints/state-complaint-lifecycle.svg" alt="Complaint lifecycle" loading="lazy"></button><figcaption>Complaint lifecycle <span class="hint">Click to enlarge</span></figcaption></figure>
+<ul>
+<li><strong>Deemed concluded</strong> is dashed: the Act puts it in the suspension section (s.43(3)). <strong>To confirm</strong> whether it
+  applies when nobody is suspended.</li>
+<li><strong>Transferred</strong> ends the case for this RA; the receiving RA gets a new complaint linked to the old one.</li>
+<li>EACC "investigates further" (r.27(4)) reopens an investigation with EACC as the investigating body.</li>
+</ul>
+<h3 id="coi-72-recommendation">7.2 Recommendation</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/prevention/state-recommendation-lifecycle.svg" data-title="Recommendation lifecycle" aria-label="Open Recommendation lifecycle full size"><img src="diagrams/prevention/state-recommendation-lifecycle.svg" alt="Recommendation lifecycle" loading="lazy"></button><figcaption>Recommendation lifecycle <span class="hint">Click to enlarge</span></figcaption></figure>
+<p><strong>Overdue</strong> is a flag on top of a state, not a dead end; the record carries on once the institution updates it.
+<strong>Partly implemented</strong> and <strong>not implemented</strong> are the statuses EACC's follow-up reports use.</p>
+<h3 id="coi-73-pc-submission">7.3 PC submission</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/prevention/state-pc-submission.svg" data-title="PC submission lifecycle" aria-label="Open PC submission lifecycle full size"><img src="diagrams/prevention/state-pc-submission.svg" alt="PC submission lifecycle" loading="lazy"></button><figcaption>PC submission lifecycle <span class="hint">Click to enlarge</span></figcaption></figure>
+<h3 id="coi-74-coi-declaration">7.4 COI declaration</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-registers/state-coi-declaration.svg" data-title="COI declaration lifecycle" aria-label="Open COI declaration lifecycle full size"><img src="diagrams/coi-registers/state-coi-declaration.svg" alt="COI declaration lifecycle" loading="lazy"></button><figcaption>COI declaration lifecycle <span class="hint">Click to enlarge</span></figcaption></figure>
+<p>A recusal's transmission to EACC is its own clock (60 days from the recusal) and does not wait for the entity's
+decision.</p>
+<h2 id="coi-8-data-model">8. Data model</h2>
+<p>One PostgreSQL database per service. Record numbers follow the platform pattern
+<code>TYPE-ISSUER-PERIOD-SEQUENCE-CHECK</code> (a check character catches typing mistakes). Proposed new type codes, checked
+against the codes already in use (<code>CMP</code> is taken by compliance determinations):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Record</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CPL</code></td>
+<td>Complaint</td>
+<td><code>CPL-KENHA-2027-0000123-K</code></td>
+</tr>
+<tr>
+<td><code>INQ</code></td>
+<td>Investigation (U&amp;W "inquiry number specific to entity accounts")</td>
+<td><code>INQ-KENHA-2027-0000041-7</code></td>
+</tr>
+<tr>
+<td><code>SRV</code></td>
+<td>Prevention engagement (examination, risk assessment, programme monitoring, visit, follow-up, empowerment)</td>
+<td><code>SRV-EACC-2027-0000006-P</code></td>
+</tr>
+<tr>
+<td><code>REC</code></td>
+<td>Recommendation</td>
+<td><code>REC-EACC-2027-0000310-C</code></td>
+</tr>
+<tr>
+<td><code>ADV</code></td>
+<td>Advisory</td>
+<td><code>ADV-EACC-2027-0000058-2</code></td>
+</tr>
+<tr>
+<td><code>DCL</code></td>
+<td>COI declaration (any form)</td>
+<td><code>DCL-KENHA-2027-0000215-4</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Who did what, and when, on every table.</strong> Every table carries <code>created_at</code> and <code>created_by</code>. Tables whose rows can
+change also carry <code>updated_at</code> and <code>updated_by</code>. Append-only tables (custody events, diary entries, messages,
+attachments, export bundles) carry only the <code>created_*</code> pair, because their rows never change; a correction is a new
+row. User columns always hold the person ID from <code>directory</code>, never a name or email. Times are stored in UTC. The
+service sets these columns from the signed-in user, never from the request body. On top of the columns, every change
+is also written to the hash-chained audit trail with the before and after values, the capacity the person acted in
+(section 13.1) and the request ID, and reads of sensitive records are logged there too. The data models below show
+the audit columns in grey under a line in each table.</p>
+<p>Anonymous complainants get a <strong>tracking key</strong>: random and impossible to guess, like the IDs on verifiable letters. Only
+its hash is stored.</p>
+<h3 id="coi-81-complaints">8.1 complaints</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-complaints/erd-complaints.svg" data-title="ERD complaints" aria-label="Open ERD complaints full size"><img src="diagrams/coi-complaints/erd-complaints.svg" alt="ERD complaints" loading="lazy"></button><figcaption>ERD complaints <span class="hint">Click to enlarge</span></figcaption></figure>
+<h3 id="coi-82-correspondence">8.2 correspondence</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-complaints/erd-correspondence.svg" data-title="ERD correspondence" aria-label="Open ERD correspondence full size"><img src="diagrams/coi-complaints/erd-correspondence.svg" alt="ERD correspondence" loading="lazy"></button><figcaption>ERD correspondence <span class="hint">Click to enlarge</span></figcaption></figure>
+<h3 id="coi-83-prevention">8.3 prevention</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/prevention/erd-prevention.svg" data-title="ERD prevention" aria-label="Open ERD prevention full size"><img src="diagrams/prevention/erd-prevention.svg" alt="ERD prevention" loading="lazy"></button><figcaption>ERD prevention <span class="hint">Click to enlarge</span></figcaption></figure>
+<p>Two halves: the PC indicator (<code>pc_cycle</code> → <code>participation</code> → <code>submission</code> with its <code>risk</code>, <code>plan_row</code>,
+<code>quarterly_row</code>, <code>minutes</code> and <code>feedback</code>, plus <code>score</code>), and engagements (<code>engagement</code> → <code>finding</code> →
+<code>recommendation</code> → <code>matrix_row</code> and <code>progress_update</code>). Advisories raise recommendations too. Institutions, people and
+letters are references to <code>directory</code> and <code>correspondence</code>.</p>
+<h3 id="coi-84-registers">8.4 registers</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-registers/erd-registers.svg" data-title="ERD registers" aria-label="Open ERD registers full size"><img src="diagrams/coi-registers/erd-registers.svg" alt="ERD registers" loading="lazy"></button><figcaption>ERD registers <span class="hint">Click to enlarge</span></figcaption></figure>
+<p><strong>Form N mapping.</strong> The register is a projection of <code>complaint</code> and <code>register_entry</code>: serial number, date reported,
+method of reporting, complainant name and contact (if provided), particulars of allegations, documents, person
+receiving, action taken, name of entity. It is exportable per entity as the statutory register.</p>
+<h2 id="coi-9-statutory-timeline-engine-tor-37">9. Statutory timeline engine (TOR 3.7)</h2>
+<p><strong>Design:</strong> there is no separate "timeline service". Each module runs its clocks as
+<strong>Temporal workflows</strong>. The periods come from <strong>versioned policy tables in <code>directory</code></strong>, and overdue status is
+announced by <strong>events</strong> that <code>reporting</code> turns into indicators. "Engine" here means: shared policy, a shared workflow
+pattern, and shared read models.</p>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-complaints/timeline-investigation-clocks.svg" data-title="Clock timeline" aria-label="Open Clock timeline full size"><img src="diagrams/coi-complaints/timeline-investigation-clocks.svg" alt="Clock timeline" loading="lazy"></button><figcaption>Clock timeline <span class="hint">Click to enlarge</span></figcaption></figure>
+<p><strong>Clock catalogue (policy keys):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Policy key</th>
+<th>Default</th>
+<th>Start event</th>
+<th>Source</th>
+<th>Escalation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>investigation.limit</code></td>
+<td>90 days</td>
+<td><strong>To confirm</strong>: complaint received or investigation opened</td>
+<td>s.41(3)</td>
+<td>Day 90: deemed concluded (if it applies), alert RA supervisor and EACC</td>
+</tr>
+<tr>
+<td><code>investigation.reminders</code></td>
+<td>days 30, 60</td>
+<td>Same as above</td>
+<td>U&amp;W story 3</td>
+<td>Email to investigating officer and supervisor</td>
+</tr>
+<tr>
+<td><code>investigation.extension</code></td>
+<td>Court-set date</td>
+<td>Court order uploaded</td>
+<td>s.43(4)</td>
+<td>New due date; reminders recalculated</td>
+</tr>
+<tr>
+<td><code>suspension.limit</code></td>
+<td>90 days</td>
+<td>Suspension starts</td>
+<td>s.43(2)</td>
+<td>Reinstatement reminder before day 90</td>
+</tr>
+<tr>
+<td><code>outcome.notProvedLetter</code></td>
+<td>14 days</td>
+<td>Report approved, not proved</td>
+<td>r.30(2)(a)</td>
+<td>Overdue to RA supervisor</td>
+</tr>
+<tr>
+<td><code>triage.firstAction</code></td>
+<td>Policy (e.g. 14 days)</td>
+<td>Complaint received</td>
+<td>EACC practice, <strong>to confirm</strong></td>
+<td>Supervisor queue</td>
+</tr>
+<tr>
+<td><code>moreInfo.reply</code></td>
+<td>Policy</td>
+<td>Request sent</td>
+<td>r.26(3) (no period in law)</td>
+<td>Prompt to decline or proceed</td>
+</tr>
+<tr>
+<td><code>eacc.staging</code></td>
+<td>Policy</td>
+<td>Result reported</td>
+<td>r.27(3)</td>
+<td>EACC supervisor</td>
+</tr>
+<tr>
+<td><code>recommendation.ack</code></td>
+<td>Policy</td>
+<td>Report issued</td>
+<td>Review App. IV step 2</td>
+<td>Overdue flag</td>
+</tr>
+<tr>
+<td><code>recommendation.actionDue</code></td>
+<td>Per plan item</td>
+<td>Plan accepted</td>
+<td>Review App. IV</td>
+<td>Overdue flag, then escalation</td>
+</tr>
+<tr>
+<td><code>lia.complaint</code></td>
+<td>None</td>
+<td>Received</td>
+<td>LIA s.42 (no limit)</td>
+<td>Service-level only</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Workflow pattern (one per clock owner):</strong></p>
+<pre><code>InvestigationClockWorkflow(investigationId, policyVersion)
+  read periods from the policy version active at start
+  loop:
+    wait for: signal(extended | concluded | withdrawn) or the next timer (reminder or due)
+    on reminder: activity → notifications (idempotent per reminder)
+    on due without conclusion: activity → complaints marks &quot;overdue&quot; / &quot;deemed concluded&quot;, emits event
+    on extended: recompute dates from the court order; continue
+    on concluded: start OutcomeLetterWorkflow if not proved; end
+  every wait also wakes on a timer and re-reads the record (recovers from a lost signal)
+</code></pre>
+<p><strong>Day counting (to confirm with EACC legal):</strong> calendar days, excluding the start day, with a deadline that falls on a
+public holiday moving to the next working day. This follows the Interpretation and General Provisions Act rule as it
+is commonly applied; we have not checked that Act's text yet. Each clock stores its computed dates so they can be
+audited.</p>
+<h2 id="coi-10-allocation-and-segregation-of-duties-tor-36">10. Allocation and segregation of duties (TOR 3.6)</h2>
+<p><strong>Allocation</strong> lives in a shared package (<code>packages/allocation</code>) so complaints and prevention use the same logic. The
+pools and rules come from <code>directory</code>.</p>
+<ol>
+<li><strong>Eligibility:</strong> active officers with the right role in the handling body (RA or EACC team).</li>
+<li><strong>Conflict screening:</strong> remove anyone who is the subject, a complainant, or a witness; anyone in the subject's own
+   org unit (configurable); anyone with a declared relationship or a recorded recusal; anyone on a reassignment
+   exclusion for this case.</li>
+<li><strong>Method</strong> (per pool policy):
+   - <strong>Rules:</strong> a category, region or seniority rule picks the team.
+   - <strong>Workload:</strong> the fewest weighted open cases wins.
+   - <strong>Random:</strong> a seeded draw among the eligible candidates.</li>
+<li><strong>Record:</strong> method, candidate list, seed, and the winner are stored in <code>assignment</code>, so a random draw can be
+   re-run and checked.</li>
+<li><strong>Reassignment</strong> needs a supervisor and a reason, and is audited.</li>
+</ol>
+<p><strong>Segregation of duties:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Where it is enforced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The approver of a report, decline or EACC decision is not its drafter</td>
+<td>Service policy (CASL) + database check</td>
+</tr>
+<tr>
+<td>No access to a complaint about yourself or your line manager</td>
+<td>Access policy against the <code>subject</code> record</td>
+</tr>
+<tr>
+<td>The complainant's identity is hidden from the subject and from staff not on the case</td>
+<td>Field-level encryption and masking in correspondence</td>
+</tr>
+<tr>
+<td>Platform admins and helpdesk see no case content</td>
+<td>Roles: admin and helpdesk roles carry no case permissions</td>
+</tr>
+<tr>
+<td>The person who allocates may not take the case</td>
+<td>Allocation rule</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Break-glass:</strong> an emergency read of one case, for a fixed time (default 4 hours, policy), with a stated
+reason. It alerts the supervisor and an auditor at once, requires a review afterwards, and is listed in the case's
+access history.</p>
+<h2 id="coi-11-evidence-and-chain-of-custody">11. Evidence and chain of custody</h2>
+<ul>
+<li><strong>Upload:</strong> files go to quarantine, are scanned, and are then written once to EACC's EDRMS as a declared
+  record (section 4.3). The SHA-256 hash is recorded on the <code>evidence_item</code> and checked
+  whenever the file is read back.</li>
+<li><strong>Custody events:</strong> every action on an item (collected, transferred, viewed, exported, returned, disposed) is an
+  append-only <code>custody_event</code>. The events are hash-chained per item, and also flow to the platform audit chain.</li>
+<li><strong>Physical exhibits:</strong> recorded as items with no file: exhibit number, location, holder. Transfers are custody events.</li>
+<li><strong>Export:</strong> a signed bundle with the original files, a PDF index and a manifest of hashes, so a court can check
+  that nothing changed.</li>
+<li><strong>To confirm:</strong> what the Evidence Act requires for electronic records (a certificate for computer output). We have
+  not checked the Act's text yet.</li>
+</ul>
+<h2 id="coi-12-secure-correspondence-tor-34">12. Secure correspondence (TOR 3.4)</h2>
+<ul>
+<li><strong>Threads</strong> belong to one case (<code>owner_service</code> + <code>owner_case_ref</code>). Participants are typed: subject, complainant,
+  RA, EACC or institution.</li>
+<li><strong>Authenticated access.</strong> Public parties sign in to the portal (platform identity: IPRS check plus a one-time code).
+  <strong>To confirm:</strong> whether an anonymous complainant uses the tracking key and a one-time code instead.</li>
+<li><strong>Messages are append-only</strong> and hash-chained per thread. Notifications say "you have a new message", never the
+  content.</li>
+<li><strong>Uploads</strong> go through <code>documents</code> and are only shown after a clean scan.</li>
+<li><strong>Retention:</strong> each thread takes the retention class of its case. A legal hold stops disposal, and disposal is
+  itself recorded. <strong>To confirm:</strong> the periods with EACC records management.</li>
+<li><strong>Legal export:</strong> PDF of the thread, original files and a hash manifest, signed by <code>documents</code>.</li>
+</ul>
+<h2 id="coi-13-tenancy-and-access">13. Tenancy and access</h2>
+<ul>
+<li><strong>Who is a tenant.</strong> On the platform, a tenant is a responsible Commission. For complaints, the acting body is
+  the <strong>RA/RE</strong>, which the platform already keeps in the national organisation tree. Proposal: keep tenants as they are, and scope
+  complaint access by the <strong>handling body's org unit</strong> (an <code>ltree</code> path), plus EACC as its own body.
+  <strong>To confirm</strong> with the Lead Architect.</li>
+<li><strong>What EACC sees:</strong> every RA result once it is reported (r.27(3)), its own cases, and aggregates. <strong>To confirm:</strong>
+  whether EACC sees RA cases while they are still running (useful for the r.27 guard; sensitive).</li>
+<li><strong>Isolation:</strong> four layers: token claims, then CASL policy, then Postgres row-level security, then CI tests.
+  This differs from our self-hosted DIALS build, which has no RLS. A central v3 platform needs it.</li>
+<li><strong>Provisioning RA users:</strong> RA admin roles are delegated per entity. <strong>To confirm:</strong> who approves an RA's first
+  admin (the RC, EACC, or a gazetted list).</li>
+</ul>
+<h3 id="coi-131-users-capacities-and-role-grants-shared-by-every-module">13.1 Users, capacities and role grants (shared by every module)</h3>
+<p>One person often holds several capacities. A prevention officer is also a declarant (EACC receives its own staff's
+declarations), may be moved from prevention to complaints, and may be a focal person for an institution. The model
+below keeps that in one account while each module keeps its own rules. Stories: workbook epic E15.</p>
+<ul>
+<li><strong>Person and account.</strong> One person record and one account. A person on two staff lists (for example during a
+  transfer) still has one account.</li>
+<li><strong>Capacity = role grant.</strong> A grant is <em>(person, module role, scope, start date, end date, granted by, approved
+  by, reason)</em>. The scope is an org unit: an EACC department, an institution, a Commission, or national.
+  The declarant capacity is not a grant: it comes from the Commission's staff list (roster).</li>
+<li><strong>Role catalogue per module.</strong> Each module publishes its roles, the actions each allows, the scope type each
+  needs, and the roles it must never be combined with. The shared policy library (CASL) enforces the
+  catalogue, and row-level security limits rows to the grant's scope.</li>
+<li><strong>Who approves.</strong> Working assumption: EACC ICT, acting as platform administrators, approve grants that a line
+  manager requests. Nobody approves their own grant, and administrator roles need a second administrator.</li>
+<li><strong>Movers and leavers.</strong> A department move ends grants scoped to the old department after a handover period, and
+  lists open work for reallocation. Leaving ends every staff grant but keeps the account for the declarant
+  capacity, because a final declaration is due within 30 days of leaving office.</li>
+<li><strong>Conflicts across capacities.</strong> Checked at grant time (roles never combined) and at action time (nobody acts on
+  their own declaration, a complaint about themselves, or an institution they represent).</li>
+<li><strong>What this needs from the platform.</strong> Sign-in tokens today carry one tenant and flat role names (<code>reviewer</code>,
+  <code>eacc-analyst</code>, …) with no module, scope or dates, and there is no general staff invitation flow. Proposal:
+  Keycloak keeps sign-in, MFA and broad roles; <code>directory</code> holds the grants and serves them to the policy library.
+  Decision 9 below.</li>
+</ul>
+<h2 id="coi-14-api-conventions-and-sample-contracts-tor-32">14. API conventions and sample contracts (TOR 3.2)</h2>
+<p>Platform API conventions:</p>
+<ul>
+<li>Public and partner APIs live under <code>/v1</code>; service-to-service APIs under <code>/internal/v1</code>, never routed publicly.</li>
+<li>OpenAPI 3.1 for each service; JSON uses camelCase; dates are ISO 8601 in UTC.</li>
+<li><code>Idempotency-Key</code> is required on every POST; a retry returns the original response.</li>
+<li>Errors are RFC 9457 problem details, with a typed <code>code</code> from one registry.</li>
+<li>Partners use OAuth2 client credentials with scopes (<code>complaints:submit</code>, <code>complaints:report</code>, <code>prevention:respond</code>)
+  and receive signed webhooks.</li>
+<li>Lists use cursor pagination (<code>?cursor=…&amp;limit=50</code>).</li>
+</ul>
+<p><strong>Flag:</strong> our DIALS build wraps responses in an <code>ApiResponse</code> envelope; the platform returns resources directly, with
+problem details for errors. This document follows the platform. Settle it with the Lead Architect before contracts are frozen.</p>
+<p><strong>POST /v1/complaints</strong> (public portal or partner):</p>
+<pre><code class="language-json">{
+  &quot;channel&quot;: &quot;online&quot;,
+  &quot;legalBasis&quot;: &quot;coi&quot;,
+  &quot;anonymity&quot;: &quot;confidential&quot;,
+  &quot;complainant&quot;: { &quot;name&quot;: &quot;Example Person&quot;, &quot;phone&quot;: &quot;+254700000000&quot;, &quot;email&quot;: &quot;person@example.org&quot; },
+  &quot;subjects&quot;: [
+    { &quot;name&quot;: &quot;Example Officer&quot;, &quot;nationalId&quot;: &quot;00000000&quot;, &quot;personalNumber&quot;: &quot;P-0001&quot;,
+      &quot;designation&quot;: &quot;Procurement officer&quot;, &quot;employerId&quot;: &quot;re_kenha&quot; }
+  ],
+  &quot;allegations&quot;: [
+    { &quot;category&quot;: &quot;undeclared-interest&quot;, &quot;particulars&quot;: &quot;Awarded a tender to a relative's firm.&quot;,
+      &quot;period&quot;: { &quot;from&quot;: &quot;2026-03-01&quot;, &quot;to&quot;: &quot;2026-06-30&quot; } }
+  ],
+  &quot;documentIds&quot;: [&quot;doc_01JD…&quot;]
+}
+</code></pre>
+<p><code>201 Created</code></p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;0193b2c4-…&quot;,
+  &quot;reference&quot;: &quot;CPL-KENHA-2027-0000123-K&quot;,
+  &quot;trackingKey&quot;: &quot;ADL-7Q4K-M2XR-9HTC&quot;,
+  &quot;status&quot;: &quot;received&quot;,
+  &quot;handlingBody&quot;: { &quot;id&quot;: &quot;ou_kenha&quot;, &quot;name&quot;: &quot;Kenya National Highways Authority&quot; },
+  &quot;receivedAt&quot;: &quot;2027-01-14T08:12:44Z&quot;
+}
+</code></pre>
+<p><code>trackingKey</code> is returned once, and only for anonymous or confidential complaints.</p>
+<p><strong>POST /v1/complaints/{id}/triage-decisions</strong> (staff):</p>
+<pre><code class="language-json">{ &quot;outcome&quot;: &quot;decline&quot;, &quot;grounds&quot;: &quot;s42-1-c&quot;, &quot;reason&quot;: &quot;The same allegation was decided in CPL-KENHA-2026-0000098-4.&quot; }
+</code></pre>
+<p>The response is <code>202 Accepted</code>, with <code>status: "awaiting-approval"</code>. A second officer confirms with
+<code>POST /v1/approvals/{approvalId}/decisions</code>.</p>
+<p><strong>POST /v1/investigations/{id}/evidence</strong> (staff):</p>
+<pre><code class="language-json">{ &quot;documentId&quot;: &quot;doc_01JD…&quot;, &quot;exhibitNumber&quot;: &quot;EX-3&quot;, &quot;description&quot;: &quot;Tender evaluation minutes&quot;,
+  &quot;source&quot;: &quot;Procurement department&quot;, &quot;collectedAt&quot;: &quot;2027-02-02T10:00:00Z&quot; }
+</code></pre>
+<p><strong>POST /v1/threads/{id}/messages</strong> (party or staff):</p>
+<pre><code class="language-json">{ &quot;body&quot;: &quot;Please find my written representation attached.&quot;, &quot;documentIds&quot;: [&quot;doc_01JE…&quot;] }
+</code></pre>
+<p><strong>POST /v1/recommendations/{id}/progress-updates</strong> (institution):</p>
+<pre><code class="language-json">{ &quot;claimedStatus&quot;: &quot;implemented&quot;, &quot;narrative&quot;: &quot;Segregated payment approval and release roles.&quot;,
+  &quot;documentIds&quot;: [&quot;doc_01JF…&quot;] }
+</code></pre>
+<p><strong>Problem example:</strong></p>
+<pre><code class="language-json">{ &quot;type&quot;: &quot;https://adili.go.ke/problems/concurrent-investigation&quot;, &quot;title&quot;: &quot;Complaint already under investigation&quot;,
+  &quot;status&quot;: 409, &quot;code&quot;: &quot;CONCURRENT_INVESTIGATION&quot;,
+  &quot;detail&quot;: &quot;EACC received this complaint first (r.27(1)).&quot;, &quot;relatedReference&quot;: &quot;CPL-EACC-2027-0000011-B&quot; }
+</code></pre>
+<h2 id="coi-15-events">15. Events</h2>
+<p>These are CloudEvents published through a transactional outbox. Events carry IDs, never personal data.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Producer</th>
+<th>Main consumers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>complaint.received.v1</code></td>
+<td>complaints</td>
+<td>notifications, reporting, audit</td>
+</tr>
+<tr>
+<td><code>complaint.declined.v1</code> / <code>.transferred.v1</code> / <code>.referred-to-eacc.v1</code></td>
+<td>complaints</td>
+<td>notifications, reporting</td>
+</tr>
+<tr>
+<td><code>investigation.opened.v1</code></td>
+<td>complaints</td>
+<td>reporting</td>
+</tr>
+<tr>
+<td><code>investigation.due-soon.v1</code> / <code>.overdue.v1</code></td>
+<td>complaints (workflow)</td>
+<td>notifications, reporting</td>
+</tr>
+<tr>
+<td><code>investigation.concluded.v1</code></td>
+<td>complaints</td>
+<td>reporting; EACC staging</td>
+</tr>
+<tr>
+<td><code>eacc.decision.recorded.v1</code></td>
+<td>complaints</td>
+<td>prevention (if advise), reporting</td>
+</tr>
+<tr>
+<td><code>icms.handoff.acknowledged.v1</code></td>
+<td>complaints</td>
+<td>reporting</td>
+</tr>
+<tr>
+<td><code>referral.sent.v1</code> (existing)</td>
+<td>DIALs review</td>
+<td>today: reporting (EACC intake). Proposed: also complaints, so one EACC staging queue holds both</td>
+</tr>
+<tr>
+<td><code>message.posted.v1</code></td>
+<td>correspondence</td>
+<td>notifications</td>
+</tr>
+<tr>
+<td><code>recommendation.issued.v1</code> / <code>.overdue.v1</code> / <code>.verified.v1</code></td>
+<td>prevention</td>
+<td>notifications, reporting</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="coi-16-integration">16. Integration</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Direction</th>
+<th>Through</th>
+<th>Data</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IPRS</td>
+<td>Out</td>
+<td>integration-gateway</td>
+<td>National ID lookup at capture</td>
+<td>U&amp;W integration; result cached per the platform's caching rules</td>
+</tr>
+<tr>
+<td>EACC ICMS</td>
+<td>Out</td>
+<td>integration-gateway</td>
+<td>Inquiry file, attachments, comments; returns the ICMS reference</td>
+<td>U&amp;W story 8. <strong>To confirm:</strong> ICMS API, auth and payload</td>
+</tr>
+<tr>
+<td>EACC ICMS</td>
+<td>In or out</td>
+<td>integration-gateway</td>
+<td>List of COI inquiries, to avoid duplicates</td>
+<td>U&amp;W integration table</td>
+</tr>
+<tr>
+<td>Federated RA systems</td>
+<td>In</td>
+<td>Public <code>/v1</code> API</td>
+<td>Complaints, results; webhooks back</td>
+<td>Same partner API pattern as DIALs</td>
+</tr>
+<tr>
+<td>Email, SMS</td>
+<td>Out</td>
+<td>notifications</td>
+<td>Notices and reminders, without case content</td>
+<td></td>
+</tr>
+<tr>
+<td>EACC EDRMS (Alfresco)</td>
+<td>Out and in</td>
+<td><code>documents</code> EDRMS adapter</td>
+<td>Every file: case and review files, evidence, letters, reports, minutes (store of record)</td>
+<td><strong>To confirm:</strong> version, API access (REST or CMIS), Records Management module, hosting, capacity</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="coi-17-reporting-and-indicators">17. Reporting and indicators</h2>
+<p><code>reporting</code> builds read models from events, so dashboards never query the operational databases.</p>
+<ul>
+<li><strong>Registers:</strong> Form N per entity, exportable.</li>
+<li><strong>Operational:</strong> open cases by age; due in 30, 15 or 7 days; overdue; deemed concluded; extensions.</li>
+<li><strong>U&amp;W analytics:</strong> number of complaints, sources, finalised inquiries by entity, closed, referred, entity uptake.</li>
+<li><strong>Prevention:</strong> recommendations by status and institution; overdue actions; implementation rate. This feeds the
+  annual-report list of recommendations and action taken (EACC Act s.27(3)(d)).</li>
+<li><strong>Later, if EACC wants it:</strong> the Performance Contracting corruption-prevention indicator. A CRAMP action becomes a
+  <code>recommendation</code> with <code>source_type = cramp</code>, and the quarterly reports become progress updates.</li>
+</ul>
+<h2 id="coi-18-deployment">18. Deployment</h2>
+<figure class="fig"><button class="fig-open" data-src="diagrams/coi-complaints/deployment-production.svg" data-title="Deployment" aria-label="Open Deployment full size"><img src="diagrams/coi-complaints/deployment-production.svg" alt="Deployment" loading="lazy"></button><figcaption>Deployment <span class="hint">Click to enlarge</span></figcaption></figure>
+<p>The new services are deployed like every platform service: their own image, their own Postgres database on the shared Patroni
+clusters, the same ingress, Temporal, RabbitMQ, Keycloak and OpenBao. Development and demo use the platform's Docker Compose
+stack, with a local Alfresco Community Edition container standing in for EACC's EDRMS. In production, files live in
+EACC's EDRMS, hosted and backed up by EACC ICT; the platform's data tier holds only the databases and the small
+quarantine volume (section 4.3). <strong>To confirm:</strong> which data
+centres EACC will use.</p>
+<h2 id="coi-19-security-and-privacy">19. Security and privacy</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Classification</th>
+<th>Controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complainant identity and contact</td>
+<td>Highly confidential</td>
+<td>Field encryption with per-tenant keys (OpenBao); masked by default; every read audited</td>
+</tr>
+<tr>
+<td>Allegations, evidence, reports</td>
+<td>Confidential</td>
+<td>Case-scoped access; declared records in EACC's EDRMS; custody chain</td>
+</tr>
+<tr>
+<td>Subject officer details</td>
+<td>Confidential</td>
+<td>Visible to the case team; the subject sees their own allegations (s.41(5))</td>
+</tr>
+<tr>
+<td>Correspondence</td>
+<td>Confidential</td>
+<td>Encrypted body; content-free notifications</td>
+</tr>
+<tr>
+<td>Review reports, advisories</td>
+<td>Internal (publishable by decision)</td>
+<td>Publication is a recorded decision</td>
+</tr>
+</tbody>
+</table></div>
+<p>Also: staff use MFA, with step-up for approvals and break-glass; there are per-IP and per-client rate limits on
+public intake; CAPTCHA or proof-of-work on anonymous intake (<strong>to confirm</strong>); and no AI processing of case content
+without EACC approval (data classification decides what may go to AI).</p>
+<h2 id="coi-20-decisions-to-take-and-open-questions">20. Decisions to take and open questions</h2>
+<p><strong>With the Lead Architect (architecture):</strong></p>
+<ol>
+<li>Should correspondence be a shared service or live inside each module? The proposal is a shared service.</li>
+<li>Should the timeline engine be a separate service or Temporal workflows in each module? The proposal is workflows
+   in each module.</li>
+<li>Should investigations be a separate service from complaints? The proposal is one <code>complaints</code> service.</li>
+<li>Should complaint access be scoped by the handling body's org unit or by the RC tenant? The proposal is the org
+   unit.</li>
+<li>What may EACC see while an RA investigation is still running?</li>
+<li>Should responses use the <code>ApiResponse</code> envelope or the platform's plain resources?</li>
+<li><strong>Where does EACC staging live?</strong> The platform already runs the EACC intake of DIALs referrals, and the ICMS push, in
+   <code>reporting</code>. Options: (a) move EACC staging and the ICMS hand-off into <code>complaints</code>, and have DIALs referrals
+   arrive there as complaints with source <code>dials_referral</code>; or (b) keep one EACC intake in <code>reporting</code>, and have
+   complaints send RA results to it. This draft assumes (a), because EACC's decisions (close, advise, investigate)
+   are case work rather than reporting. Whichever is chosen, reuse the existing ICMS adapter.</li>
+<li>~~Which document store?~~ <strong>Settled (27 Nov 2026): EACC's EDRMS is the store of record for every file</strong> (section
+   4.3). What remains is confirming its version, Records Management, API and capacity with EACC ICT (EACC question 10).</li>
+<li><strong>How are module roles scoped and dated?</strong> Platform tokens carry one <code>tenant</code> and flat realm roles, which cannot
+   say "prevention officer for the Corruption Prevention Department until 30 June" next to "declarant". Proposal in
+   section 13.1: grants (role, module, scope, dates) held in <code>directory</code> and checked by the policy library, with
+   Keycloak for sign-in and broad roles. This also needs a staff invitation and role-request flow, which the platform
+   has today only for Commission reporting officers and law-enforcement officers.</li>
+</ol>
+<p><strong>With EACC (process and law):</strong></p>
+<ol>
+<li>Does any investigation happen in v3, or does all investigation go to ICMS?</li>
+<li>Does the 90-day clock start at receipt or when the investigation opens?</li>
+<li>Does "deemed concluded" (s.43(3)) apply when nobody is suspended?</li>
+<li>Should LIA and CPC complaints use the same intake, tagged by type?</li>
+<li>Which RA staff will use the system, in what roles, and who approves their first admin?</li>
+<li>What are the retention periods for complaints, evidence and correspondence?</li>
+<li>How are days counted, and what is the holiday rule?</li>
+<li>What does the ICMS API look like: endpoints, authentication, payload?</li>
+<li>How do anonymous complainants follow up: tracking key only, or tracking key plus a one-time code?</li>
+<li>EDRMS (Alfresco): which version and modules (Records Management?), how we get API access, who hosts it, whether
+    it can take the expected volume of evidence, and which records EACC expects to find there.</li>
+<li>Form M (r.25(2)(a)), the Responsible Commission's compliance report, asks in Part B whether the RC keeps a
+    register of complaints. Do RCs receive complaints too? If so, complaints scope (section 13) must include RC org
+    units, not only RAs and EACC. (Workbook Q29.)</li>
+<li>Registers: Form F (register of complimentary treatment) is required by r.13(2) but is not printed in the
+    Schedule; can a gift be returned to the giver; and is public inspection in person only or also online? (Registers
+    workbook Q-R01, Q-R03, Q-R07.)</li>
+<li>Do the registers run in the multi-tenant COI system for every reporting entity, and do Commissions with a
+    standalone deployment run them there too? (Q-R14.)</li>
+</ol>
+<h2 id="coi-21-tor-traceability">21. TOR traceability</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>TOR</th>
+<th>Deliverable</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.2 Backend outline, service boundaries, API conventions, sample contracts</td>
+<td>Sections 3–6, 14, 15</td>
+<td>This document</td>
+</tr>
+<tr>
+<td>3.3 COI complaints and investigations module</td>
+<td>Sections 5.1, 6, 7.1, 8.1, 11</td>
+<td>This document; stories E01–E06</td>
+</tr>
+<tr>
+<td>3.4 Secure correspondence</td>
+<td>Sections 5.3, 8.2, 12</td>
+<td>E07</td>
+</tr>
+<tr>
+<td>3.5 System reviews and advisories</td>
+<td>Sections 5.2, 7.2, 8.3, 17</td>
+<td>E08–E10</td>
+</tr>
+<tr>
+<td>3.6 Allocation and segregation of duties</td>
+<td>Section 10</td>
+<td>E11</td>
+</tr>
+<tr>
+<td>3.7 Statutory timeline engine</td>
+<td>Section 9, 17</td>
+<td>E12</td>
+</tr>
+<tr>
+<td>COI declarations and registers (workshop scope)</td>
+<td>Sections 5.4, 7.4, 8.4</td>
+<td>Registers workbook R01–R12</td>
+</tr>
+</tbody>
+</table></div></section><section class="page doc" id="dials" data-page hidden><p class="eyebrow">DIALs (tentative)</p><h1>DIALs: tentative architecture</h1><p class="source">Source: <span class="path">DOCS/dials-architecture/ARCHITECTURE.md</span></p>
+<p><strong>Tentative draft v0.1, 27 Nov 2026.</strong> Written from the DIALs user stories
+(<span class="path" title="In the repository: DOCS/requirements/stories/DIALs_User_Stories.xlsx">workbook</span>) to see how the system would come out. It is <strong>not</strong> the
+governing architecture: <span class="path" title="In the repository: DOCS/architecture/DIALs_Solution_Architecture_v2_1.docx">Architecture v2.1</span> still governs the
+current build, and nothing here changes a contract. <strong>Deployment, decided by the Lead Architect (28 Nov 2026):</strong>
+DIALs is a multi-tenant system that can also be deployed standalone for a single Commission, and EACC Core is a
+separate standalone system, to keep the concerns apart. Its focus is configuration: how one product serves Commissions organised as differently
+as the Defence Forces, the Police, county governments, the public service and teachers.</p>
+<h2 id="dials-1-scope-and-drivers">1. Scope and drivers</h2>
+<ul>
+<li><strong>What DIALs must do:</strong> EACC's eight DIALs objectives and its 22 declaration and 9 access stories (workbook
+  "Coverage" sheet), and the automation capabilities in Administrative Mechanisms para 37: reminders, online filing,
+  acknowledgements, analysis, interconnection, access requests, reports, confidentiality and secure storage.</li>
+<li><strong>Who runs it:</strong> para 39 lets each Responsible Commission choose (a) a modular system from EACC, (b) an account on
+  an EACC-hosted multi-tenant platform, or (c) its own system built to EACC's guidelines. The decided design covers
+  all three: the multi-tenant deployment for (b), a standalone deployment for (a), and the published exchange API for
+  (c).</li>
+<li><strong>Who it serves:</strong> sixteen kinds of Responsible Commission under s.32, organised in very different ways. The
+  Defence Council has services, formations, units and ranks, some of them secret. The National Police Service
+  Commission has services, formations, county commands, stations and ranks. County Public Service Boards have
+  departments and job groups. The Public Service Commission has ministries, state departments and state
+  corporations, and can delegate classes of officers below job group M (s.33). The Teachers Service Commission has
+  counties, sub-counties and schools.</li>
+<li><strong>The consequence:</strong> organisation structure, routing, roles, workflows and settings must be <strong>configuration</strong>,
+  not code. Section 6 is the core of this document.</li>
+</ul>
+<h2 id="dials-2-principles">2. Principles</h2>
+<ol>
+<li><strong>Multi-tenant, deployable standalone.</strong> One tenant-aware system; a standalone deployment is the same system with
+   one tenant (DD-12). EACC Core is a separate standalone system (DD-10).</li>
+<li><strong>The Commission is described by data.</strong> Its blueprint holds legal coverage, structures, scopes, roles, workflows,
+   settings, content and bindings (DD-13).</li>
+<li><strong>A legal floor no configuration can break.</strong> Statutory periods, required notices, the First Schedule form and
+   minimum approvals are locked (WP-01).</li>
+<li><strong>Rules in code; assistance labelled.</strong> Deterministic checks are code; assistance drafts and suggests, a named
+   person decides (DD-01).</li>
+<li><strong>EACC receives reports, not declarations.</strong> From every DIALs deployment, EACC Core gets Form M and approved
+   referrals only, through the exchange API (DD-10).</li>
+<li><strong>Every change is evidence.</strong> Who did what and when, on every table; a tamper-evident audit trail, reads included
+   (DD-06).</li>
+<li><strong>Configuration changes like code.</strong> Draft, simulate, approve, publish on a date, keep every version, roll back by
+   publishing again (D24).</li>
+</ol>
+<h2 id="dials-3-system-context">3. System context</h2>
+<figure class="fig"><button class="fig-open" data-src="diagrams/dials/c1-context.svg" data-title="Context" aria-label="Open Context full size"><img src="diagrams/dials/c1-context.svg" alt="Context" loading="lazy"></button><figcaption>Context <span class="hint">Click to enlarge</span></figcaption></figure>
+<p>Seven kinds of users. The Commission side ("DIALs") and EACC Core are separate systems connected by the exchange API
+(section 10). Outside systems: the Commission's directory (optional staff sign-in), HR, payroll, government
+registries, email and SMS, the document store (S3-compatible storage or the Commission's EDRMS) and, for EACC, ICMS.</p>
+<h2 id="dials-4-containers">4. Containers</h2>
+<figure class="fig"><button class="fig-open" data-src="diagrams/dials/c2-containers.svg" data-title="Containers" aria-label="Open Containers full size"><img src="diagrams/dials/c2-containers.svg" alt="Containers" loading="lazy"></button><figcaption>Containers <span class="hint">Click to enlarge</span></figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Container</th>
+<th>Responsibility</th>
+<th>Epics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Portal</td>
+<td>Activation, filing, clarification answers, access requests, my documents</td>
+<td>D01–D05, D12</td>
+</tr>
+<tr>
+<td>Console</td>
+<td>Review, enforcement, access decisions, registers, Form M, configuration</td>
+<td>D06–D09, D12, D14, D19–D24</td>
+</tr>
+<tr>
+<td>Verification page</td>
+<td>Public check of receipts, letters and copies by QR code</td>
+<td>D13</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>Accounts, second factor, step-up; optional federation with the Commission's directory</td>
+<td>D01, CB-06</td>
+</tr>
+<tr>
+<td><strong>blueprint</strong></td>
+<td>The Commission's configuration and the policy answers every other service asks for</td>
+<td>D19–D24</td>
+</tr>
+<tr>
+<td>roster</td>
+<td>HR intake, placement of officers in the structures, filing obligations</td>
+<td>D03, D18, OS-03</td>
+</tr>
+<tr>
+<td>declarations</td>
+<td>Drafts, carried-forward entries, material changes, submission, receipts</td>
+<td>D04, D05</td>
+</tr>
+<tr>
+<td>review</td>
+<td>Analysis rules, cases, clarification, determination, enforcement, referral</td>
+<td>D06–D08</td>
+</tr>
+<tr>
+<td>access</td>
+<td>Form K, law enforcement requests, own certified copies, register of applications</td>
+<td>D12</td>
+</tr>
+<tr>
+<td>reporting</td>
+<td>Registers, dashboards, Form M</td>
+<td>D09, D14, D16</td>
+</tr>
+<tr>
+<td>documents</td>
+<td>Quarantine and scan, storage through a binding, signed PDFs with QR</td>
+<td>D13</td>
+</tr>
+<tr>
+<td>notifications</td>
+<td>Email, SMS, in-app</td>
+<td>D16</td>
+</tr>
+<tr>
+<td>audit</td>
+<td>Tamper-evident trail with reads</td>
+<td>D17</td>
+</tr>
+<tr>
+<td>assistance</td>
+<td>Optional, labelled help and drafting; off unless a Commission enables it</td>
+<td>D15</td>
+</tr>
+<tr>
+<td>integration gateway</td>
+<td>HR, payroll and registry adapters per binding</td>
+<td>D18, D23</td>
+</tr>
+<tr>
+<td>EACC exchange</td>
+<td>Form M and referrals out; EACC messages in; always started from the DIALs side</td>
+<td>D09, D10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each service owns its database. Services ask each other over REST, announce facts as events through a
+transactional outbox, and run long processes (legal clocks, ladders) on timers that survive restarts.</p>
+<h2 id="dials-5-deployment">5. Deployment</h2>
+<figure class="fig"><button class="fig-open" data-src="diagrams/dials/deployment-profiles.svg" data-title="Deployment" aria-label="Open Deployment full size"><img src="diagrams/dials/deployment-profiles.svg" alt="Deployment" loading="lazy"></button><figcaption>Deployment <span class="hint">Click to enlarge</span></figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>Multi-tenant deployment (para 39(b))</th>
+<th>Standalone deployment (para 39(a))</th>
+<th>Own system (para 39(c))</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who runs it</td>
+<td>EACC, for many Commissions</td>
+<td>The Commission's ICT</td>
+<td>The Commission</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td>Tenant on every row and every query, per-Commission keys; database policies optional</td>
+<td>Separate installation</td>
+<td>Their system</td>
+</tr>
+<tr>
+<td>Accounts</td>
+<td>One account per person across Commissions</td>
+<td>Per installation</td>
+<td>Their own</td>
+</tr>
+<tr>
+<td>EACC link</td>
+<td>Exchange API to the standalone EACC Core; DIALs starts every connection</td>
+<td>Exchange API, outbound only</td>
+<td>Published API and conformance tests</td>
+</tr>
+<tr>
+<td>Registries</td>
+<td>Shared gateway, per-Commission credentials</td>
+<td>Own adapters, or none</td>
+<td>Their own</td>
+</tr>
+<tr>
+<td>Assistance</td>
+<td>Switchable per Commission</td>
+<td>Off by default</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Blueprint</td>
+<td>Platform layer plus Commission layer</td>
+<td>Both layers in the deployment</td>
+<td>n/a (must still produce valid Form M)</td>
+</tr>
+<tr>
+<td>Typical users</td>
+<td>Most Commissions</td>
+<td>Security-sector Commissions (Defence Council, NIS Council; possibly NPSC, Witness Protection Advisory Board)</td>
+<td>Commissions with existing systems</td>
+</tr>
+</tbody>
+</table></div>
+<p>What differs between the two DIALs deployments is configuration and bindings, not code: identity, document store,
+registry and assistance bindings. <strong>EACC Core is deployed on its own</strong> (own cluster and database) in every case, so
+DIALs and EACC Core can be released, scaled and secured independently, and EACC never holds declarations. A
+Commission can move between the multi-tenant and a standalone deployment by exporting its blueprint (CG-05) and, once
+agreed, its data (Q-D19).</p>
+<h2 id="dials-6-the-commission-blueprint">6. The Commission blueprint</h2>
+<h3 id="dials-61-layers">6.1 Layers</h3>
+<p>Every setting, rule and template resolves through four layers. A lower layer can only change what the layer above
+allows, within its bounds:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Owned by</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Law</strong></td>
+<td>Fixed in the product, changed only by a release</td>
+<td>30 days for initial and final declarations; December window; 6 months to clarify, 30 days to answer; 7, 14 and 30 days for access; Form M by 31 July; minimum approvals for salary stoppage, referral, access decisions, disposal</td>
+</tr>
+<tr>
+<td><strong>Platform</strong></td>
+<td>EACC (multi-tenant) or the release (standalone)</td>
+<td>Starter blueprints, national holiday calendar, default reminder plan, default analysis thresholds</td>
+</tr>
+<tr>
+<td><strong>Commission</strong></td>
+<td>Commission administrators</td>
+<td>Structures, ladders, scopes, routing, roles and titles, workflows, settings, templates, bindings</td>
+</tr>
+<tr>
+<td><strong>Unit</strong></td>
+<td>Where a setting allows it</td>
+<td>Extra reminder waves for a formation; a unit's assignment method</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every screen that uses a value can show where it came from (WP-04).</p>
+<h3 id="dials-62-what-a-blueprint-contains">6.2 What a blueprint contains</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/dials/c3-blueprint.svg" data-title="Blueprint components" aria-label="Open Blueprint components full size"><img src="diagrams/dials/c3-blueprint.svg" alt="Blueprint components" loading="lazy"></button><figcaption>Blueprint components <span class="hint">Click to enlarge</span></figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>What it holds</th>
+<th>Stories</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coverage and delegations</td>
+<td>Which officers the Commission is responsible for, tied to its s.32 subsection; s.33 delegations</td>
+<td>CP-02, CP-03</td>
+</tr>
+<tr>
+<td>Structures</td>
+<td>Any number of named hierarchies (command, geography, administration), each with ordered levels and dated nodes</td>
+<td>OS-01, OS-04</td>
+</tr>
+<tr>
+<td>Ladders</td>
+<td>Ordered ranks or job groups, with equivalences across ladders</td>
+<td>OS-02</td>
+</tr>
+<tr>
+<td>Categories</td>
+<td>Non-hierarchical lists: cadre, terms of service, posting type</td>
+<td>OS-06</td>
+</tr>
+<tr>
+<td>Sensitivity</td>
+<td>Levels or nodes marked restricted or secret, with cover labels</td>
+<td>OS-05</td>
+</tr>
+<tr>
+<td>HR mapping</td>
+<td>Rules that place each officer from whatever HR sends</td>
+<td>OS-03</td>
+</tr>
+<tr>
+<td>Scopes</td>
+<td>Named rules over structures, ladders and categories, with parameters</td>
+<td>SR-01</td>
+</tr>
+<tr>
+<td>Routing and units</td>
+<td>Which unit handles each function for each scope; coverage map</td>
+<td>SR-02, SR-03</td>
+</tr>
+<tr>
+<td>Roles and assignments</td>
+<td>System roles, local titles, capability bundles, clearances, instruments, validity</td>
+<td>SR-05, SR-06</td>
+</tr>
+<tr>
+<td>Workflows</td>
+<td>Steps, roles and approval modes for review, clarification, enforcement and access, above the legal floor</td>
+<td>WP-01–WP-03</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>Layered values with bounds and provenance</td>
+<td>WP-04–WP-08</td>
+</tr>
+<tr>
+<td>Content</td>
+<td>Letter and notice templates, letterhead, signatory roles, languages</td>
+<td>CB-01, CP-06</td>
+</tr>
+<tr>
+<td>Bindings</td>
+<td>HR, payroll, registries, document store, identity, assistance</td>
+<td>CB-02–CB-06</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="dials-63-structures-not-a-single-tree">6.3 Structures, not a single tree</h3>
+<p>The current DIALs build's attributes are good at matching HR data. The blueprint keeps that strength and adds structure:</p>
+<ul>
+<li><strong>Several structures at once.</strong> A police officer sits in Command (Service → Formation → County command → Station)
+  and in Geography (County → Sub-county) at the same time; a scope can use either or both.</li>
+<li><strong>Ordered ladders with equivalences</strong> make "below Major", "at or above ASP" and "job group M or its equivalent"
+  computable, including across Commissions for s.33.</li>
+<li><strong>Dates on nodes and placements.</strong> A reorganisation (a new county department after an election, merged formations)
+  takes effect on a date; declarations, cases and reports keep the structure that applied on their statement date.</li>
+<li><strong>Sensitivity</strong> lets a defence or intelligence blueprint keep unit identities behind cover labels for anyone without
+  the matching clearance, and out of anything sent to EACC (Q-D15).</li>
+</ul>
+<p><strong>Starter blueprints</strong> (illustrative; each Commission validates its own, Q-D17):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commission type (s.32)</th>
+<th>Typical structures</th>
+<th>Ladders and categories</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Defence Council (s.32(11))</td>
+<td>Command: Service → Formation → Unit</td>
+<td>Rank ladder; cadre</td>
+<td>Units sensitive; assistance and registries off by default; standalone deployment likely</td>
+</tr>
+<tr>
+<td>NIS Council (s.32(12))</td>
+<td>Organisation: Directorate → Division</td>
+<td>Grades</td>
+<td>Most levels secret; standalone deployment likely</td>
+</tr>
+<tr>
+<td>National Police Service Commission (s.32(13))</td>
+<td>Command: Service → Formation → County command → Station; Geography</td>
+<td>Rank ladder; specialised units</td>
+<td>Some units sensitive</td>
+</tr>
+<tr>
+<td>Public Service Commission (s.32(5))</td>
+<td>Administration: Ministry → State Department → Directorate; Entities: state corporations</td>
+<td>Job groups</td>
+<td>s.33 delegations below job group M</td>
+</tr>
+<tr>
+<td>County Public Service Boards (s.32(6))</td>
+<td>Administration: Department → Directorate; Entities: county corporations</td>
+<td>Job groups</td>
+<td>Small integrity teams: "single with log" where allowed</td>
+</tr>
+<tr>
+<td>County Assembly Service Boards (s.32(9))</td>
+<td>Administration: Directorate</td>
+<td>Job groups</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Teachers Service Commission (s.32(10))</td>
+<td>Geography: County → Sub-county → Institution</td>
+<td>Grades</td>
+<td>Very large roster; reminder waves essential</td>
+</tr>
+<tr>
+<td>Judicial Service Commission (s.32(7))</td>
+<td>Courts: Level → Station</td>
+<td>Cadre (judges, magistrates, staff)</td>
+<td>Judges' declarations may need restricted handling</td>
+</tr>
+<tr>
+<td>Parliamentary Service Commission (s.32(8))</td>
+<td>Administration: House → Directorate</td>
+<td>Job groups</td>
+<td></td>
+</tr>
+<tr>
+<td>Ethics committees of Parliament and county assemblies (s.32(2)–(4))</td>
+<td>Membership lists (Cabinet, Members, CECs, CPSB members)</td>
+<td>Office held</td>
+<td>Few declarants, high profile</td>
+</tr>
+<tr>
+<td>Witness Protection Advisory Board (s.32(14))</td>
+<td>Organisation</td>
+<td>Grades</td>
+<td>Sensitive; standalone deployment possible</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="dials-64-placement">6.4 Placement</h3>
+<p>The roster service receives HR data through the Commission's binding and asks the blueprint to <strong>place</strong> each
+officer: the HR mapping rules turn codes and names into a node in each structure, a ladder step and category values.
+Each placement is dated and linked to the HR event that caused it. Values that match nothing go to an unmatched queue;
+each structure's coverage is shown, and a structure below the threshold cannot be used for routing (OS-03).</p>
+<h3 id="dials-65-scopes-routing-and-coverage">6.5 Scopes, routing and coverage</h3>
+<p>A <strong>scope</strong> is a named rule such as "within Western Command, rank below Major, cadre not Medical" or "Sub-county
+{parameter}, teachers". <strong>Routing rules</strong> map scopes to units per function (review, access, enforcement), with
+priorities for overlaps and a default unit for anything unmatched. The <strong>coverage map</strong> shows officers covered twice
+or not at all for each function, and publishing is blocked while a mandatory function has a gap (SR-01–SR-03).</p>
+<h3 id="dials-66-roles-titles-and-clearances">6.6 Roles, titles and clearances</h3>
+<p>The product defines <strong>system roles</strong> with fixed capability sets (declarant, reviewer, supervisor, access officer,
+records officer, enforcement officer, administrator, auditor). A Commission gives them <strong>local titles</strong> ("Integrity
+Officer", "Provost Marshal") and may assemble <strong>local roles</strong> from capability bundles, never in combinations the
+product forbids (Q-D16). An <strong>assignment</strong> is role × scope × validity × clearance × the written designation required by
+AM para 23, approved by a second administrator. A person who is also a declarant is never routed their own
+declaration, a relative's or their line manager's (SR-08).</p>
+<h3 id="dials-67-workflows-above-a-legal-floor">6.7 Workflows above a legal floor</h3>
+<p>Each workflow (review, clarification, enforcement, access) is a template of steps. For each step the Commission picks
+the role, the scope and the approval mode (single, single with log, maker-checker, two checkers), never below the
+step's locked minimum. Steps the law requires cannot be removed; others can be added. The enforcement ladder lists the
+AM para 26(2) measures the Commission uses, in its order, with the days between steps; salary stoppage needs a payroll
+binding (WP-01–WP-03).</p>
+<h3 id="dials-68-lifecycle-of-a-blueprint">6.8 Lifecycle of a blueprint</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/dials/state-blueprint-version.svg" data-title="Blueprint version lifecycle" aria-label="Open Blueprint version lifecycle full size"><img src="diagrams/dials/state-blueprint-version.svg" alt="Blueprint version lifecycle" loading="lazy"></button><figcaption>Blueprint version lifecycle <span class="hint">Click to enlarge</span></figcaption></figure>
+<figure class="fig"><button class="fig-open" data-src="diagrams/dials/dyn-1-publish-configuration.svg" data-title="Publishing a change" aria-label="Open Publishing a change full size"><img src="diagrams/dials/dyn-1-publish-configuration.svg" alt="Publishing a change" loading="lazy"></button><figcaption>Publishing a change <span class="hint">Click to enlarge</span></figcaption></figure>
+<ol>
+<li>Every change happens in a <strong>draft</strong>; live work keeps the published version.</li>
+<li><strong>Simulation</strong> shows who changes unit, coverage gaps, flags that appear or disappear, assignments that lose scope,
+   and any breach of the legal floor or separation of duties. A draft with a breach cannot go further.</li>
+<li>A <strong>second administrator approves</strong> with step-up, and the version is <strong>scheduled</strong> for an effective date.</li>
+<li>At that time it is <strong>published</strong>; services load it from the event <code>blueprint.published.v1</code>. Open cases keep the
+   version they started on where a change would alter them.</li>
+<li>Every version is kept; <strong>rollback</strong> publishes an earlier one as a new version.</li>
+<li>A blueprint can be <strong>exported as a signed bundle</strong> and <strong>imported</strong> into a draft elsewhere: multi-tenant to standalone,
+   test to production, or a starter update (CG-05, CG-07).</li>
+</ol>
+<h3 id="dials-69-policy-answers-at-run-time">6.9 Policy answers at run time</h3>
+<p>Other services never read blueprint tables. They ask the blueprint's <strong>Policy API</strong> questions such as: is this officer
+covered; where is this officer placed on this date; which unit handles this declaration; may this person do this
+action on this record; what is this setting here; which workflow step comes next. Answers come from the published
+version in force on the relevant date, served from an in-memory cache keyed by Commission and version, so policy
+checks stay fast.</p>
+<h3 id="dials-610-data-model">6.10 Data model</h3>
+<figure class="fig"><button class="fig-open" data-src="diagrams/dials/erd-blueprint-structures.svg" data-title="Blueprint data model, structures" aria-label="Open Blueprint data model, structures full size"><img src="diagrams/dials/erd-blueprint-structures.svg" alt="Blueprint data model, structures" loading="lazy"></button><figcaption>Blueprint data model, structures <span class="hint">Click to enlarge</span></figcaption></figure>
+<figure class="fig"><button class="fig-open" data-src="diagrams/dials/erd-blueprint-policies.svg" data-title="Blueprint data model, policies" aria-label="Open Blueprint data model, policies full size"><img src="diagrams/dials/erd-blueprint-policies.svg" alt="Blueprint data model, policies" loading="lazy"></button><figcaption>Blueprint data model, policies <span class="hint">Click to enlarge</span></figcaption></figure>
+<h2 id="dials-7-placement-and-routing-at-run-time">7. Placement and routing at run time</h2>
+<figure class="fig"><button class="fig-open" data-src="diagrams/dials/dyn-2-placement-and-routing.svg" data-title="Placement and routing" aria-label="Open Placement and routing full size"><img src="diagrams/dials/dyn-2-placement-and-routing.svg" alt="Placement and routing" loading="lazy"></button><figcaption>Placement and routing <span class="hint">Click to enlarge</span></figcaption></figure>
+<p>An appointment event places the officer and creates the initial obligation. When the declaration is submitted, review
+asks the blueprint to route it as at the statement date and to screen reviewers for conflicts, then assigns it within
+the unit by the unit's method.</p>
+<h2 id="dials-8-data-and-audit">8. Data and audit</h2>
+<ul>
+<li>One PostgreSQL database per service. On the multi-tenant deployment every row carries its Commission, every query is scoped
+  by it, and each Commission's sensitive fields are encrypted under its own key.</li>
+<li>Every table carries <code>created_at</code> and <code>created_by</code>; tables whose rows change also carry <code>updated_at</code> and
+  <code>updated_by</code>; user columns hold the person ID; the server sets them from the signed-in user.</li>
+<li>Every change also goes to the tamper-evident audit trail with before and after values and the role used; reads of
+  declaration content are logged; declarants see who accessed their declaration (AU-01).</li>
+<li>Records keep the blueprint version they were decided under (CG-06).</li>
+</ul>
+<h2 id="dials-9-security">9. Security</h2>
+<ul>
+<li>Second factor for everyone; step-up for submission, approvals, access decisions, exports and publishing a
+  blueprint.</li>
+<li>Separation of duties enforced by workflow minimums and assignment rules; administrators see no declaration content.</li>
+<li>Sensitivity and clearance (OS-05, SR-06) protect unit identities in security-sector blueprints, including in exports
+  and EACC submissions.</li>
+<li>Assistance is off unless enabled per Commission, and never sends declaration content to an outside service without
+  the Commission's approval.</li>
+</ul>
+<h2 id="dials-10-the-eacc-exchange">10. The EACC exchange</h2>
+<p>EACC Core is a separate standalone system, so the same exchange API serves every Commission on every deployment:
+Form M submission with a receipt, referrals with only the agreed minimal data, corrections as revisions, and EACC
+messages the Commission acknowledges after storing. The DIALs side always starts the connection (submit and pull),
+so a standalone deployment on a security-sector network needs no inbound access. Commissions with their own systems
+(para 39(c)) prove compatibility with the conformance suite (IN-04).</p>
+<h2 id="dials-11-open-questions">11. Open questions</h2>
+<p>From the workbook: officer transfers between Commissions on different deployments (Q-D01), law enforcement
+notification timing (Q-D03), day counting (Q-D05), what security-sector Commissions may send EACC (Q-D15), local roles
+(Q-D16), starter blueprint ownership (Q-D17) and moving a Commission between deployments (Q-D19). For the Lead Architect:
+whether the blueprint is one service or split (configuration editing vs policy answers), and how much of the policy
+evaluation is cached at each service.</p>
+<h2 id="dials-12-traceability">12. Traceability</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Epics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3–4</td>
+<td>D01–D18</td>
+</tr>
+<tr>
+<td>5</td>
+<td>DD-09, DD-10, DD-12</td>
+</tr>
+<tr>
+<td>6</td>
+<td>D19–D24</td>
+</tr>
+<tr>
+<td>7</td>
+<td>D03, D06, SR-02, SR-04</td>
+</tr>
+<tr>
+<td>8</td>
+<td>D17, CG-06</td>
+</tr>
+<tr>
+<td>9</td>
+<td>D01, SR-05, SR-06, OS-05, WP-08</td>
+</tr>
+<tr>
+<td>10</td>
+<td>D09, D10, IN-04</td>
+</tr>
+</tbody>
+</table></div></section><section class="page doc" id="ai" data-page hidden><p class="eyebrow">AI layer</p><h1>AI layer: plug and play (tentative)</h1><p class="source">Source: <span class="path">DOCS/ai-architecture/AI_ARCHITECTURE.md</span></p>
+<p><strong>Tentative draft v0.1, 28 Nov 2026.</strong> One AI layer shared by DIALs, the COI system (complaints, registers) and
+corruption prevention. Users asked for AI in the design; this document makes sure the systems work fully today with
+<strong>no GPU</strong>, get better on CPU models, and get better again when GPUs or approved services arrive, with <strong>no code
+changes</strong>, only configuration. It does not change Architecture v2.1 or any contract.</p>
+<h2 id="ai-1-why-plug-and-play">1. Why plug and play</h2>
+<ul>
+<li>Users want AI help: reading documents, comparing submissions across quarters and years, drafting letters,
+  answering questions, spotting repetition.</li>
+<li>We may have to run our own inference, and GPUs for training or serving may come late. External AI services may
+  not be approved for declaration or submission data.</li>
+<li>So no feature may depend on a GPU or a particular model. Each feature must say what it does with <strong>no AI</strong>, what it
+  does with <strong>CPU-only models</strong>, and what it adds with a <strong>large language model</strong>.</li>
+</ul>
+<h2 id="ai-2-principles">2. Principles</h2>
+<ol>
+<li><strong>Every AI feature is optional and degrades gracefully.</strong> Rules always run; AI adds suggestions on top. Switching
+   AI off never blocks work.</li>
+<li><strong>Services call tasks, never models.</strong> A task (for example <code>find-near-duplicates</code>, <code>draft-advisory</code>) has a typed
+   input, a typed output, a minimum tier and a fallback. Which model serves it is configuration.</li>
+<li><strong>Rules first, AI second.</strong> Completeness, deadlines, thresholds and exact matches are code. AI handles reading,
+   similarity, summarising and drafting.</li>
+<li><strong>The model never touches the database.</strong> It works only through read-only tools that apply the caller's scope,
+   and never writes queries.</li>
+<li><strong>Every number is grounded.</strong> Figures in an AI output are checked against the rows or documents cited; ungrounded
+   output is withheld or marked.</li>
+<li><strong>A person decides.</strong> AI output is labelled, linked to its sources, and a named officer approves any action.</li>
+<li><strong>Switch only on evidence.</strong> Each task has an evaluation set; a new model or provider is routed to a task only when
+   it passes that task's evaluation.</li>
+<li><strong>One way out.</strong> Only the AI gateway can reach any model runtime or outside service, and it applies the data rules.</li>
+<li><strong>Everything is audited.</strong> Task, model, version, input fingerprint, cost, time and outcome, never raw content in
+   logs.</li>
+</ol>
+<h2 id="ai-3-capability-tiers">3. Capability tiers</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>What it is</th>
+<th>Hardware</th>
+<th>Examples of what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T0 Rules</strong></td>
+<td>Deterministic code</td>
+<td>Any</td>
+<td>Completeness and template checks, deadlines, thresholds (the 25% material change), exact repeats by fingerprint, scoring rules</td>
+</tr>
+<tr>
+<td><strong>T1 Classical and small models on CPU</strong></td>
+<td>Text similarity, search indexes, small embedding and classification models, OCR, statistics</td>
+<td>CPU</td>
+<td>Near-duplicate documents across quarters and institutions, search over past advisories, OCR of scanned minutes, risk tagging by keywords, outliers in wealth growth</td>
+</tr>
+<tr>
+<td><strong>T2 Small language model on CPU</strong></td>
+<td>Quantised open-weight model (about 1–8B parameters) in a CPU runtime</td>
+<td>CPU, more memory</td>
+<td>Short summaries, field extraction from simple documents, first drafts of letters, overnight batch jobs</td>
+</tr>
+<tr>
+<td><strong>T3 Large language model</strong></td>
+<td>GPU-served open-weight model in a Kenyan data centre, or an approved outside service</td>
+<td>GPU or service</td>
+<td>Document pre-fill, case summaries, question answering over data, fuller drafts, evidence relevance</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each task declares its <strong>minimum tier</strong> and its <strong>fallback</strong> (what users get below that tier). T1 alone already
+delivers the repetition and comparison checks prevention needs.</p>
+<h2 id="ai-4-components">4. Components</h2>
+<figure class="fig"><button class="fig-open" data-src="diagrams/ai/ai-components.svg" data-title="AI layer components" aria-label="Open AI layer components full size"><img src="diagrams/ai/ai-components.svg" alt="AI layer components" loading="lazy"></button><figcaption>AI layer components <span class="hint">Click to enlarge</span></figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Task registry</strong></td>
+<td>One entry per use case: input and output schemas, minimum tier, fallback, prompt versions, evaluation set, data classification, owner</td>
+</tr>
+<tr>
+<td><strong>Router</strong></td>
+<td>A routing table in configuration: task → provider → model → parameters, per environment, Commission (tenant) and data class</td>
+</tr>
+<tr>
+<td><strong>Provider port</strong></td>
+<td>Our interface: generate, generate structured, stream, embed, rerank, classify, OCR; plus capability flags (vision, PDF input, structured output, batch)</td>
+</tr>
+<tr>
+<td><strong>Adapters</strong></td>
+<td><code>rules-only</code> (no model), <code>cpu-runtime</code> (quantised models in a CPU inference server), <code>gpu-runtime</code> (a GPU inference server), <code>approved-service</code> (an outside API where policy allows), <code>ocr</code> and <code>embeddings</code> (CPU)</td>
+</tr>
+<tr>
+<td><strong>Data gate</strong></td>
+<td>Which data classes and Commissions may use which provider class; blocks by default</td>
+</tr>
+<tr>
+<td><strong>Minimiser</strong></td>
+<td>Replaces names, ID and KRA numbers, addresses with tokens before any model sees text, restores them after</td>
+</tr>
+<tr>
+<td><strong>Validator</strong></td>
+<td>Checks output against its schema and grounds every number; treats uploaded text as untrusted (prompt-injection defence)</td>
+</tr>
+<tr>
+<td><strong>Cache</strong></td>
+<td>Results by content fingerprint and prompt version; repeat questions cost nothing</td>
+</tr>
+<tr>
+<td><strong>Batch queue</strong></td>
+<td>Overnight jobs on CPU tiers (for example comparing all quarterly reports when a quarter closes)</td>
+</tr>
+<tr>
+<td><strong>Evaluation harness</strong></td>
+<td>Runs each task's golden set against any candidate model; reports pass or fail per task</td>
+</tr>
+<tr>
+<td><strong>Model registry</strong></td>
+<td>Which model files and versions are installed, with checksums, licences and the tasks they passed</td>
+</tr>
+<tr>
+<td><strong>Vector and text index</strong></td>
+<td>Embeddings and full-text indexes in PostgreSQL (vector extension) for similarity and search</td>
+</tr>
+<tr>
+<td><strong>Audit and telemetry</strong></td>
+<td>Every call recorded; budgets and rate limits per Commission</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ai-5-a-task-end-to-end">5. A task, end to end</h2>
+<figure class="fig"><button class="fig-open" data-src="diagrams/ai/ai-dyn-repetition.svg" data-title="Repetition check" aria-label="Open Repetition check full size"><img src="diagrams/ai/ai-dyn-repetition.svg" alt="Repetition check" loading="lazy"></button><figcaption>Repetition check <span class="hint">Click to enlarge</span></figcaption></figure>
+<p>Example: when a quarterly report arrives, prevention asks for <code>find-near-duplicates</code> and <code>compare-with-previous</code>.
+Rules find exact repeats by fingerprint; the CPU tier compares text with past submissions from this and other
+institutions; if a language model is configured, it adds a short plain-language summary. The officer sees the flags,
+the matching documents side by side and, where available, the summary, all labelled.</p>
+<h2 id="ai-6-hardware-path">6. Hardware path</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Hardware</th>
+<th>What users get</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Day 1</strong></td>
+<td>Existing servers, CPU only</td>
+<td>All rules; near-duplicate and repetition checks; search; OCR; risk tagging; template-based letters</td>
+<td>Nothing to configure beyond T0 and T1</td>
+</tr>
+<tr>
+<td><strong>Stage 2</strong></td>
+<td>More CPU memory, or one modest GPU</td>
+<td>Short summaries, simple extraction, letter drafts, overnight analyses</td>
+<td>Routing table: those tasks move to T2</td>
+</tr>
+<tr>
+<td><strong>Stage 3</strong></td>
+<td>GPU cluster in a Kenyan data centre, or approved service</td>
+<td>Document pre-fill, question answering, fuller drafts and summaries</td>
+<td>Routing table: tasks move to T3 after evaluation</td>
+</tr>
+</tbody>
+</table></div>
+<p>No service code changes between stages. The serving designs already written for GPUs (prefix caching, quantised
+models) are the Stage 3 target, not a precondition.</p>
+<h2 id="ai-7-our-own-models-later">7. Our own models later</h2>
+<ul>
+<li><strong>Collect learning data from day one, lawfully.</strong> Officers' decisions are natural labels: flags accepted or
+  dismissed, edits to drafts, corrected extractions. They are stored with their data classification.</li>
+<li><strong>Train when hardware arrives.</strong> Fine-tune small open-weight models for our tasks (for example extraction from
+  Kenyan title deeds, advisory drafting in EACC's style).</li>
+<li><strong>Evaluate, register, route.</strong> A new model is registered, run against each task's evaluation set, and routed only
+  where it passes. Rollback is a routing change.</li>
+</ul>
+<h2 id="ai-8-data-protection">8. Data protection</h2>
+<ul>
+<li>Declaration content, complaints and institution submissions are classified; by default they never leave EACC or the
+  Commission's own infrastructure.</li>
+<li>Outside services are allowed only for data classes EACC approves (for example public guidance text, synthetic
+  test data).</li>
+<li>A standalone DIALs deployment starts with AI off, or with local CPU tiers only.</li>
+<li>The minimiser and the audit trail apply whatever the provider.</li>
+</ul>
+<h2 id="ai-9-use-case-catalogue">9. Use-case catalogue</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Task</th>
+<th>Minimum tier</th>
+<th>Without it</th>
+<th>Human control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DIALs</td>
+<td>Completeness, material changes, registry mismatches</td>
+<td>T0</td>
+<td>(always on)</td>
+<td>Reviewer accepts or dismisses flags</td>
+</tr>
+<tr>
+<td>DIALs</td>
+<td>Unusual wealth growth against peers</td>
+<td>T1</td>
+<td>Threshold rules only</td>
+<td>Indicator, not finding</td>
+</tr>
+<tr>
+<td>DIALs</td>
+<td>Same document used by different declarants</td>
+<td>T1</td>
+<td>Exact fingerprint only</td>
+<td>Reviewer decides</td>
+</tr>
+<tr>
+<td>DIALs</td>
+<td>Help while filing, grounded in the Act</td>
+<td>T2 (T1 for search)</td>
+<td>Searchable help pages</td>
+<td>Declarant decides</td>
+</tr>
+<tr>
+<td>DIALs</td>
+<td>Pre-fill entries from title deeds, logbooks, payslips</td>
+<td>T3</td>
+<td>Manual entry</td>
+<td>Declarant confirms each field</td>
+</tr>
+<tr>
+<td>DIALs</td>
+<td>Reviewer case summary</td>
+<td>T2</td>
+<td>Structured list of flags</td>
+<td>Reviewer</td>
+</tr>
+<tr>
+<td>DIALs</td>
+<td>Clarification letter draft</td>
+<td>T2</td>
+<td>Template letter</td>
+<td>Reviewer edits, supervisor approves</td>
+</tr>
+<tr>
+<td>DIALs</td>
+<td>Ask DIALs (questions over data)</td>
+<td>T3</td>
+<td>Dashboards</td>
+<td>Read-only</td>
+</tr>
+<tr>
+<td>EACC Core</td>
+<td>Narrative for the national consolidated report</td>
+<td>T2</td>
+<td>Tables only</td>
+<td>Officer edits</td>
+</tr>
+<tr>
+<td>COI complaints</td>
+<td>Similar or duplicate complaints</td>
+<td>T1</td>
+<td>Exact subject match</td>
+<td>Triage officer</td>
+</tr>
+<tr>
+<td>COI complaints</td>
+<td>Complaint type suggestion</td>
+<td>T1</td>
+<td>Manual choice</td>
+<td>Triage officer</td>
+</tr>
+<tr>
+<td>COI complaints</td>
+<td>Case file summary</td>
+<td>T2</td>
+<td>None</td>
+<td>Investigator</td>
+</tr>
+<tr>
+<td>COI registers</td>
+<td>Gift values and patterns (same giver, repeated gifts)</td>
+<td>T0/T1</td>
+<td>Threshold rules</td>
+<td>Reporting authority</td>
+</tr>
+<tr>
+<td>COI registers</td>
+<td>Similar past advisories for a recusal or conflict</td>
+<td>T1</td>
+<td>Keyword search</td>
+<td>Officer</td>
+</tr>
+<tr>
+<td>Prevention</td>
+<td>Repeated documents across quarters, years, institutions (AIP-01)</td>
+<td>T1</td>
+<td>Exact fingerprint</td>
+<td>Officer</td>
+</tr>
+<tr>
+<td>Prevention</td>
+<td>What changed since last quarter (AIP-02)</td>
+<td>T0 (+T2 summary)</td>
+<td>Row comparison only</td>
+<td>Officer</td>
+</tr>
+<tr>
+<td>Prevention</td>
+<td>Completeness and template checks (AIP-03)</td>
+<td>T0</td>
+<td>(always on)</td>
+<td>Officer</td>
+</tr>
+<tr>
+<td>Prevention</td>
+<td>Minutes checks: signed, dated, reused (AIP-04)</td>
+<td>T1</td>
+<td>Manual</td>
+<td>Officer</td>
+</tr>
+<tr>
+<td>Prevention</td>
+<td>Evidence relevance (AIP-05)</td>
+<td>T3</td>
+<td>Hidden</td>
+<td>Officer</td>
+</tr>
+<tr>
+<td>Prevention</td>
+<td>Advisory letter draft (AIP-06)</td>
+<td>T0 (+T2 draft)</td>
+<td>Standard paragraphs</td>
+<td>Officer edits, supervisor approves</td>
+</tr>
+<tr>
+<td>Prevention</td>
+<td>Suggested score with reasons (AIP-07)</td>
+<td>T0</td>
+<td>Rules only</td>
+<td>Officer confirms</td>
+</tr>
+<tr>
+<td>Prevention</td>
+<td>Risk tagging from risk assessments (AIP-08)</td>
+<td>T1 (+T3 for uploads)</td>
+<td>Keyword tags</td>
+<td>Officer corrects</td>
+</tr>
+<tr>
+<td>Prevention</td>
+<td>Questions over prevention data (AIP-11)</td>
+<td>T3</td>
+<td>Dashboards</td>
+<td>Read-only</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ai-10-deployment">10. Deployment</h2>
+<ul>
+<li><strong>Multi-tenant deployments</strong> (DIALs multi-tenant, prevention): one AI gateway with routing per Commission or
+  organisation.</li>
+<li><strong>Standalone DIALs deployments</strong>: their own gateway, AI off or CPU tiers by default; nothing leaves the
+  installation.</li>
+<li><strong>EACC Core</strong> (standalone): its own gateway, mainly T0–T2 for report analysis and narrative.</li>
+</ul>
+<h2 id="ai-11-open-questions">11. Open questions</h2>
+<ol>
+<li>When can GPUs be provided, where, and how many?</li>
+<li>Which outside AI services, if any, are approved, and for which data classes?</li>
+<li>Which open-weight models are allowed (licences, security review)?</li>
+<li>Who owns each task's evaluation set and signs off a model switch?</li>
+<li>Kiswahili: which tasks must support it?</li>
+</ol></section><section class="page doc" id="workshop" data-page hidden><p class="eyebrow">Workshop review</p><h1>Workshop user stories: what users envisioned (review, 28 Nov 2026)</h1><p class="source">Source: <span class="path">DOCS/research/WORKSHOP_USER_STORIES_REVIEW.md</span></p>
+<p>Sources (in the user's Downloads, not copied here):</p>
+<ul>
+<li><em>User Stories – 2026 (Module for Creating Organizations &amp; Module for Undertaking Reviews and Advisories)</em>, PDF,
+  Appendices III, IV and V.</li>
+<li><em>User Stories for DIALs, COI and Declaration Registers</em>, three Word files compiled during the workshop:
+  <em>Management of Declarations/Registers</em>, <em>COI System – Complaints and Inquiry Module</em>, <em>Draft DIALs &amp; Access –
+  User Stories Templates</em>.</li>
+<li>Prevention notes shared by the user (core references, strategies, cycle, dynamic forms).</li>
+</ul>
+<h2 id="workshop-1-what-each-document-asks-for-and-where-it-now-lives">1. What each document asks for, and where it now lives</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What users envisioned</th>
+<th>Where it is covered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Appendix III: creating organizations</td>
+<td>EACC creates public and private organisations (type, name, location, contacts, website, establishing documents, logo, Responsible Commission flag); registers at least two users per organisation; organisations update their profile and staff counts (state, public, joining, leaving); list IAOs and CPC members with role, status and training; a dynamic Global Corruption Risk Profile questionnaire mapped to EACC departments; risk profile report split by department; a register shared with internal systems; authentication logs</td>
+<td>Prevention workbook PV16 (OR-01 to OR-07), PV17 (dynamic forms)</td>
+</tr>
+<tr>
+<td>Appendix IV: reviews and advisories</td>
+<td>Upload review or risk profile report with findings and recommendations; acknowledgement; implementation matrix (strategies, budget, officer, timelines); EACC comments; finalise and activate; status updates with evidence; EACC confirms completion; document access log, multiple formats, notifications</td>
+<td>Prevention workbook PV08–PV10 (already), plus SE-09, IM-07, FU-04</td>
+</tr>
+<tr>
+<td>Appendix V: DIALs report by a Responsible Commission</td>
+<td>Enter Form M-style figures; automatic variance between declarations received and staff counts; list of non-compliant officers with actions and evidence; auto-generated complaint for non-compliance to case management; advisory or feedback at report and record level</td>
+<td>DIALs workbook D09 (FM-07), D10 (EC-06, EC-07)</td>
+</tr>
+<tr>
+<td>Appendix V: gift and conflict of interest registers</td>
+<td>Organisation users enter gifts given and received (with nationality of giver and receiver, disposal) and conflicts of interest; EACC monitors compliance, sends reminders, filters, email templates</td>
+<td><strong>Not yet in a workbook</strong> (see section 3)</td>
+</tr>
+<tr>
+<td>Workshop: Management of Declarations/Registers</td>
+<td>Forms A (conflict of interest), B (gifts), C and D (registers of gifts received and given), E (complimentary treatment), G and H (other gainful employment and register), I (register of conflicts), J (recusal, to EACC within 60 days), outside employment offers and acceptances (7 days), Form L (annual compliance report); each with receive → process and recommend → approve by the reporting authority → record in register; requests for EACC advisory; flags for investigation; IPRS and HR integrations</td>
+<td>Registers workbook R01–R12 (53 stories), checked against the Act and Regulations</td>
+</tr>
+<tr>
+<td>Workshop: COI complaints and inquiry</td>
+<td>Same as EACC's complaints user stories already used</td>
+<td>Complaints workbook E01–E06 (no change needed)</td>
+</tr>
+<tr>
+<td>Workshop: DIALs and access</td>
+<td>Same 22 declaration and 9 access stories already used</td>
+<td>DIALs workbook, Coverage sheet (no change needed)</td>
+</tr>
+<tr>
+<td>Prevention notes</td>
+<td>Work plan → team → focal point → consultative meetings → agreement → review tracked; reports and findings; implementation plan; semi-annual progress; monitoring one year after; empowerment tracking; compliance monitoring of programmes; CPI with 500+ MDAs, yearly guidelines, indicators and sub-indicators, quarterly reports, advisories, annual evaluation; dynamic forms; endorsement by supervisors and accounting officers; champions and vibrancy</td>
+<td>Prevention workbook SE-09, IM-07, FU-04, EM-04, QR-06, RP-06, PV17</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="workshop-2-the-officers-own-automation">2. The officers' own automation</h2>
+<p>Prevention officers built a local tool that reads the submissions mailbox, maps emails to institutions by domain,
+files attachments into shared folders by institution and quarter, routes them to the assigned officer, and gives
+officers and supervisors dashboards, scoring and advisory drafting with supervisor approval. It shows what users
+value: portfolios, workload views, scoring, advisories with approval. <strong>Decision (28 Nov 2026): the new system does
+not read email.</strong> All applications and submissions are made and tracked online by cycle and quarter. The officers'
+history may be imported once so that cross-year comparisons work (AIP-13, Q-P21).</p>
+<h2 id="workshop-3-gaps-to-decide">3. Gaps to decide</h2>
+<ol>
+<li><strong>Declaration registers module</strong>: written up on 30 Nov 2026 as
+   <code>complaints-reviews/stories/Adili_v3_COI_Registers_User_Stories.xlsx</code> (COI system, next to complaints). Where the
+   workshop and the law differ, the stories follow the law (for example Form F, the register of complimentary
+   treatment, is required by r.13(2) but missing from the workshop and from the printed Schedule, Q-R01).</li>
+<li><strong>Organisation lists</strong>: decided (30 Nov 2026) that each system manages its own for now, because reporting
+   entities and Responsible Commissions keep changing. Each list carries identifiers (KRA PIN, EACC file number) so
+   they can be matched later (prevention OR-07, registers RS-01, Q-P28, Q-R09).</li>
+<li><strong>AI</strong>: users want it; it is designed as plug and play so nothing waits for GPUs (DOCS/ai-architecture).</li>
+<li><strong>Deployment</strong>: corruption prevention is mainly an EACC multi-tenant system; DIALs (and possibly COI) are
+   multi-tenant and deployable standalone for Commissions that need it; EACC Core is standalone.</li>
+</ol></section>
+    <section class="page" id="diagrams" data-page hidden>
+      <p class="eyebrow">Diagram catalogue</p>
+      <h1>All 33 diagrams</h1>
+      <p class="lede">Grouped by system, then by level: context, containers, components, flows, lifecycles, data and
+      deployment. Click any diagram to open it full size.</p>
+      <h2 id="diagrams-coi-complaints">COI complaints, investigations and correspondence <span class="count">12</span></h2><div class="cards"><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-complaints/c1-system-context.svg" data-title="System context" aria-label="Open System context"><img src="diagrams/coi-complaints/c1-system-context.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Context</span><h3>System context</h3><a class="ctx" href="#coi-3-system-context-c4-level-1">Read in context: 3. System context (C4 level 1)</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-complaints/c2a-containers-modules.svg" data-title="New modules and their users" aria-label="Open New modules and their users"><img src="diagrams/coi-complaints/c2a-containers-modules.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Containers</span><h3>New modules and their users</h3><a class="ctx" href="#coi-41-the-new-modules-and-their-users">Read in context: 4.1 The new modules and their users</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-complaints/c2b-containers-shared-core.svg" data-title="Shared platform core" aria-label="Open Shared platform core"><img src="diagrams/coi-complaints/c2b-containers-shared-core.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Containers</span><h3>Shared platform core</h3><a class="ctx" href="#coi-42-the-shared-core">Read in context: 4.2 The shared core</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-complaints/c3-components-complaints.svg" data-title="Inside the complaints service" aria-label="Open Inside the complaints service"><img src="diagrams/coi-complaints/c3-components-complaints.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Components</span><h3>Inside the complaints service</h3><a class="ctx" href="#coi-51-complaints">Read in context: 5.1 complaints</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-complaints/c3-components-correspondence.svg" data-title="Inside the correspondence service" aria-label="Open Inside the correspondence service"><img src="diagrams/coi-complaints/c3-components-correspondence.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Components</span><h3>Inside the correspondence service</h3><a class="ctx" href="#coi-53-correspondence">Read in context: 5.3 correspondence</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-complaints/dyn-1-complaint-intake.svg" data-title="A complaint is lodged online" aria-label="Open A complaint is lodged online"><img src="diagrams/coi-complaints/dyn-1-complaint-intake.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Flows</span><h3>A complaint is lodged online</h3><a class="ctx" href="#coi-61-a-complaint-is-lodged-online">Read in context: 6.1 A complaint is lodged online</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-complaints/dyn-2-result-to-icms.svg" data-title="An RA concludes and EACC refers to ICMS" aria-label="Open An RA concludes and EACC refers to ICMS"><img src="diagrams/coi-complaints/dyn-2-result-to-icms.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Flows</span><h3>An RA concludes and EACC refers to ICMS</h3><a class="ctx" href="#coi-62-an-ra-concludes-and-eacc-refers-to-icms">Read in context: 6.2 An RA concludes and EACC refers to ICMS</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-complaints/timeline-investigation-clocks.svg" data-title="Investigation clocks" aria-label="Open Investigation clocks"><img src="diagrams/coi-complaints/timeline-investigation-clocks.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Flows</span><h3>Investigation clocks</h3><a class="ctx" href="#coi-9-statutory-timeline-engine-tor-37">Read in context: 9. Statutory timeline engine (TOR 3.7)</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-complaints/state-complaint-lifecycle.svg" data-title="Complaint and investigation" aria-label="Open Complaint and investigation"><img src="diagrams/coi-complaints/state-complaint-lifecycle.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Lifecycles</span><h3>Complaint and investigation</h3><a class="ctx" href="#coi-71-complaint-and-investigation">Read in context: 7.1 Complaint and investigation</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-complaints/erd-complaints.svg" data-title="Complaints database" aria-label="Open Complaints database"><img src="diagrams/coi-complaints/erd-complaints.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Data</span><h3>Complaints database</h3><a class="ctx" href="#coi-81-complaints">Read in context: 8.1 complaints</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-complaints/erd-correspondence.svg" data-title="Correspondence database" aria-label="Open Correspondence database"><img src="diagrams/coi-complaints/erd-correspondence.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Data</span><h3>Correspondence database</h3><a class="ctx" href="#coi-82-correspondence">Read in context: 8.2 correspondence</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-complaints/deployment-production.svg" data-title="Production deployment" aria-label="Open Production deployment"><img src="diagrams/coi-complaints/deployment-production.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Deployment</span><h3>Production deployment</h3><a class="ctx" href="#coi-18-deployment">Read in context: 18. Deployment</a></div></article></div><h2 id="diagrams-coi-registers">COI declarations and registers <span class="count">3</span></h2><div class="cards"><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-registers/reg-c2-containers.svg" data-title="Registers service and its hand-offs" aria-label="Open Registers service and its hand-offs"><img src="diagrams/coi-registers/reg-c2-containers.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Containers</span><h3>Registers service and its hand-offs</h3><a class="ctx" href="#coi-54-registers-coi-declarations-and-registers">Read in context: 5.4 registers (COI declarations and registers)</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-registers/state-coi-declaration.svg" data-title="A COI declaration" aria-label="Open A COI declaration"><img src="diagrams/coi-registers/state-coi-declaration.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Lifecycles</span><h3>A COI declaration</h3><a class="ctx" href="#coi-74-coi-declaration">Read in context: 7.4 COI declaration</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/coi-registers/erd-registers.svg" data-title="Registers database" aria-label="Open Registers database"><img src="diagrams/coi-registers/erd-registers.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Data</span><h3>Registers database</h3><a class="ctx" href="#coi-84-registers">Read in context: 8.4 registers</a></div></article></div><h2 id="diagrams-prevention">Corruption prevention <span class="count">7</span></h2><div class="cards"><article class="card"><button class="thumb fig-open" data-src="diagrams/prevention/prev-c2-containers.svg" data-title="Prevention and everything it runs on" aria-label="Open Prevention and everything it runs on"><img src="diagrams/prevention/prev-c2-containers.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Containers</span><h3>Prevention and everything it runs on</h3><a class="ctx" href="#coi-52-prevention">Read in context: 5.2 prevention</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/prevention/prev-c3-components.svg" data-title="Inside the prevention service" aria-label="Open Inside the prevention service"><img src="diagrams/prevention/prev-c3-components.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Components</span><h3>Inside the prevention service</h3><a class="ctx" href="#coi-52-prevention">Read in context: 5.2 prevention</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/prevention/prev-dyn-1-pc-quarter.svg" data-title="One quarter of the PC indicator" aria-label="Open One quarter of the PC indicator"><img src="diagrams/prevention/prev-dyn-1-pc-quarter.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Flows</span><h3>One quarter of the PC indicator</h3><a class="ctx" href="#coi-63-one-quarter-of-the-pc-indicator">Read in context: 6.3 One quarter of the PC indicator</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/prevention/prev-dyn-2-examination.svg" data-title="A systems examination, plan to follow-up" aria-label="Open A systems examination, plan to follow-up"><img src="diagrams/prevention/prev-dyn-2-examination.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Flows</span><h3>A systems examination, plan to follow-up</h3><a class="ctx" href="#coi-64-a-systems-examination-from-plan-to-follow-up">Read in context: 6.4 A systems examination, from plan to follow-up</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/prevention/state-pc-submission.svg" data-title="A PC submission" aria-label="Open A PC submission"><img src="diagrams/prevention/state-pc-submission.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Lifecycles</span><h3>A PC submission</h3><a class="ctx" href="#coi-73-pc-submission">Read in context: 7.3 PC submission</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/prevention/state-recommendation-lifecycle.svg" data-title="A recommendation" aria-label="Open A recommendation"><img src="diagrams/prevention/state-recommendation-lifecycle.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Lifecycles</span><h3>A recommendation</h3><a class="ctx" href="#coi-72-recommendation">Read in context: 7.2 Recommendation</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/prevention/erd-prevention.svg" data-title="Prevention database" aria-label="Open Prevention database"><img src="diagrams/prevention/erd-prevention.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Data</span><h3>Prevention database</h3><a class="ctx" href="#coi-83-prevention">Read in context: 8.3 prevention</a></div></article></div><h2 id="diagrams-dials">DIALs (tentative) <span class="count">9</span></h2><div class="cards"><article class="card"><button class="thumb fig-open" data-src="diagrams/dials/c1-context.svg" data-title="DIALs in its context" aria-label="Open DIALs in its context"><img src="diagrams/dials/c1-context.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Context</span><h3>DIALs in its context</h3><a class="ctx" href="#dials-3-system-context">Read in context: 3. System context</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/dials/c2-containers.svg" data-title="DIALs containers" aria-label="Open DIALs containers"><img src="diagrams/dials/c2-containers.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Containers</span><h3>DIALs containers</h3><a class="ctx" href="#dials-4-containers">Read in context: 4. Containers</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/dials/c3-blueprint.svg" data-title="The Commission blueprint" aria-label="Open The Commission blueprint"><img src="diagrams/dials/c3-blueprint.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Components</span><h3>The Commission blueprint</h3><a class="ctx" href="#dials-62-what-a-blueprint-contains">Read in context: 6.2 What a blueprint contains</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/dials/dyn-1-publish-configuration.svg" data-title="Publishing a configuration" aria-label="Open Publishing a configuration"><img src="diagrams/dials/dyn-1-publish-configuration.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Flows</span><h3>Publishing a configuration</h3><a class="ctx" href="#dials-68-lifecycle-of-a-blueprint">Read in context: 6.8 Lifecycle of a blueprint</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/dials/dyn-2-placement-and-routing.svg" data-title="Placement and routing of a declaration" aria-label="Open Placement and routing of a declaration"><img src="diagrams/dials/dyn-2-placement-and-routing.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Flows</span><h3>Placement and routing of a declaration</h3><a class="ctx" href="#dials-7-placement-and-routing-at-run-time">Read in context: 7. Placement and routing at run time</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/dials/state-blueprint-version.svg" data-title="A blueprint version" aria-label="Open A blueprint version"><img src="diagrams/dials/state-blueprint-version.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Lifecycles</span><h3>A blueprint version</h3><a class="ctx" href="#dials-68-lifecycle-of-a-blueprint">Read in context: 6.8 Lifecycle of a blueprint</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/dials/erd-blueprint-structures.svg" data-title="Blueprint: structures" aria-label="Open Blueprint: structures"><img src="diagrams/dials/erd-blueprint-structures.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Data</span><h3>Blueprint: structures</h3><a class="ctx" href="#dials-610-data-model">Read in context: 6.10 Data model</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/dials/erd-blueprint-policies.svg" data-title="Blueprint: policies" aria-label="Open Blueprint: policies"><img src="diagrams/dials/erd-blueprint-policies.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Data</span><h3>Blueprint: policies</h3><a class="ctx" href="#dials-610-data-model">Read in context: 6.10 Data model</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/dials/deployment-profiles.svg" data-title="Multi-tenant and standalone deployments" aria-label="Open Multi-tenant and standalone deployments"><img src="diagrams/dials/deployment-profiles.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Deployment</span><h3>Multi-tenant and standalone deployments</h3><a class="ctx" href="#dials-5-deployment">Read in context: 5. Deployment</a></div></article></div><h2 id="diagrams-ai">AI layer <span class="count">2</span></h2><div class="cards"><article class="card"><button class="thumb fig-open" data-src="diagrams/ai/ai-components.svg" data-title="AI layer components" aria-label="Open AI layer components"><img src="diagrams/ai/ai-components.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Components</span><h3>AI layer components</h3><a class="ctx" href="#ai-4-components">Read in context: 4. Components</a></div></article><article class="card"><button class="thumb fig-open" data-src="diagrams/ai/ai-dyn-repetition.svg" data-title="Repetition check, end to end" aria-label="Open Repetition check, end to end"><img src="diagrams/ai/ai-dyn-repetition.svg" alt="" loading="lazy"></button><div class="card-body"><span class="kind">Flows</span><h3>Repetition check, end to end</h3><a class="ctx" href="#ai-5-a-task-end-to-end">Read in context: 5. A task, end to end</a></div></article></div>
+    </section>
+    <section class="page" id="stories" data-page hidden>
+      <p class="eyebrow">User stories</p>
+      <h1>456 stories in four workbooks</h1>
+      <p class="lede">Each workbook holds the stories by epic, open questions and a glossary. The shared users and
+      access epic (E15) appears in several workbooks and is counted once per workbook here. The workbooks themselves
+      are in the repository at the paths shown.</p>
+      <div class="wbs"><article class="wb"><header><h3>COI complaints and investigations</h3><p class="big">134 <span>stories in 11 epics</span></p><p class="path">DOCS/complaints-reviews/stories/Adili_v3_Complaints_Reviews_User_Stories.xlsx</p></header><ol class="epics"><li><span class="code">E01</span> Complaint intake and register <span class="n">20</span></li><li><span class="code">E02</span> Triage and routing <span class="n">12</span></li><li><span class="code">E03</span> Investigation <span class="n">13</span></li><li><span class="code">E04</span> Evidence and chain of custody <span class="n">11</span></li><li><span class="code">E05</span> Findings, outcome and actions <span class="n">9</span></li><li><span class="code">E06</span> EACC review, decision and ICMS hand-off <span class="n">11</span></li><li><span class="code">E07</span> Secure correspondence <span class="n">12</span></li><li><span class="code">E11</span> Allocation, segregation of duties and break-glass <span class="n">14</span></li><li><span class="code">E12</span> Statutory clocks, escalations and overdue indicators <span class="n">10</span></li><li><span class="code">E13</span> Reports and analytics <span class="n">7</span></li><li><span class="code">E15</span> Users, roles and access (shared by all modules) <span class="n">15</span></li></ol></article><article class="wb"><header><h3>COI declarations and registers</h3><p class="big">68 <span>stories in 13 epics</span></p><p class="path">DOCS/complaints-reviews/stories/Adili_v3_COI_Registers_User_Stories.xlsx</p></header><ol class="epics"><li><span class="code">R01</span> Reporting entity set-up <span class="n">5</span></li><li><span class="code">R02</span> Shared processing of declarations <span class="n">9</span></li><li><span class="code">R03</span> Conflict of interest (Form A) and the register (Form I) <span class="n">5</span></li><li><span class="code">R04</span> Gifts and other benefits (Forms B, C, D) <span class="n">6</span></li><li><span class="code">R05</span> Complimentary treatment (Forms E, F) <span class="n">3</span></li><li><span class="code">R06</span> Offers of outside employment <span class="n">3</span></li><li><span class="code">R07</span> Other gainful employment (permission, Forms G, H) <span class="n">4</span></li><li><span class="code">R08</span> Recusal (Form J) <span class="n">4</span></li><li><span class="code">R09</span> Public inspection of the register <span class="n">2</span></li><li><span class="code">R10</span> Annual compliance report (Form L) <span class="n">3</span></li><li><span class="code">R11</span> EACC oversight <span class="n">4</span></li><li><span class="code">R12</span> Reminders, reports and assistance <span class="n">5</span></li><li><span class="code">E15</span> Users, roles and access (shared by all modules) <span class="n">15</span></li></ol></article><article class="wb"><header><h3>Corruption prevention</h3><p class="big">112 <span>stories in 19 epics</span></p><p class="path">DOCS/complaints-reviews/stories/Adili_v3_Prevention_User_Stories.xlsx</p></header><ol class="epics"><li><span class="code">PV01</span> Institutions and officer portfolios <span class="n">5</span></li><li><span class="code">PV02</span> PC cycle set-up <span class="n">4</span></li><li><span class="code">PV03</span> Annual PC submissions <span class="n">5</span></li><li><span class="code">PV04</span> Quarterly progress reports <span class="n">5</span></li><li><span class="code">PV05</span> Review and feedback <span class="n">5</span></li><li><span class="code">PV06</span> Scoring <span class="n">4</span></li><li><span class="code">PV07</span> On-site assessments <span class="n">4</span></li><li><span class="code">PV08</span> Systems examinations, risk assessments and programme monitoring <span class="n">9</span></li><li><span class="code">PV09</span> Implementation matrices and recommendation tracking <span class="n">7</span></li><li><span class="code">PV10</span> Follow-up monitoring <span class="n">4</span></li><li><span class="code">PV11</span> General advisories <span class="n">4</span></li><li><span class="code">PV12</span> Empowerment and technical support <span class="n">4</span></li><li><span class="code">PV13</span> Government directives <span class="n">2</span></li><li><span class="code">PV14</span> Letters <span class="n">4</span></li><li><span class="code">PV15</span> Reports and dashboards <span class="n">6</span></li><li><span class="code">PV16</span> Organisations and contacts <span class="n">7</span></li><li><span class="code">PV17</span> Dynamic forms and cycle design <span class="n">5</span></li><li><span class="code">PV19</span> AI assistance for prevention <span class="n">13</span></li><li><span class="code">E15</span> Users, roles and access (shared by all modules) <span class="n">15</span></li></ol></article><article class="wb"><header><h3>DIALs</h3><p class="big">142 <span>stories in 24 epics</span></p><p class="path">DOCS/requirements/stories/DIALs_User_Stories.xlsx</p></header><ol class="epics"><li><span class="code">D01</span> Activation and sign-in <span class="n">6</span></li><li><span class="code">D02</span> Bio data and family <span class="n">5</span></li><li><span class="code">D03</span> Filing obligations <span class="n">5</span></li><li><span class="code">D04</span> Financial statement <span class="n">9</span></li><li><span class="code">D05</span> Review, submit and receipt <span class="n">5</span></li><li><span class="code">D06</span> Analysis and verification <span class="n">5</span></li><li><span class="code">D07</span> Clarification and compliance <span class="n">6</span></li><li><span class="code">D08</span> Administrative action and referral <span class="n">6</span></li><li><span class="code">D09</span> Form M compliance report <span class="n">7</span></li><li><span class="code">D10</span> EACC intake and analysis <span class="n">7</span></li><li><span class="code">D11</span> Consolidated and action reports <span class="n">5</span></li><li><span class="code">D12</span> Access to declarations <span class="n">10</span></li><li><span class="code">D13</span> Documents and verifiable letters <span class="n">4</span></li><li><span class="code">D14</span> Records and retention <span class="n">3</span></li><li><span class="code">D15</span> Help and assistants <span class="n">5</span></li><li><span class="code">D16</span> Reminders and deadlines <span class="n">3</span></li><li><span class="code">D17</span> Audit and transparency <span class="n">3</span></li><li><span class="code">D18</span> Integrations <span class="n">5</span></li><li><span class="code">D19</span> Commission profile and legal coverage <span class="n">6</span></li><li><span class="code">D20</span> Organisation structures <span class="n">8</span></li><li><span class="code">D21</span> Scopes, routing and roles <span class="n">8</span></li><li><span class="code">D22</span> Workflows, policies and settings <span class="n">8</span></li><li><span class="code">D23</span> Content and integration bindings <span class="n">6</span></li><li><span class="code">D24</span> Configuration governance <span class="n">7</span></li></ol></article></div>
+    </section>
+  </main>
+</div>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+  <div class="viewer-bar">
+    <strong id="viewer-title"></strong>
+    <button id="v-fit" aria-pressed="true">Fit to screen</button>
+    <button id="v-full" aria-pressed="false">Actual size</button>
+    <button id="v-close">Close</button>
+  </div>
+  <div class="viewer-stage fit" id="viewer-stage"><img id="viewer-img" alt=""></div>
+</div>
+
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll("[data-page]"));
+  var ids = pages.map(function (p) { return p.id; });
+  function route() {
+    var h = decodeURIComponent(location.hash.slice(1)) || "overview";
+    var pid = ids.indexOf(h) >= 0 ? h : ids.filter(function (id) { return h.indexOf(id + "-") === 0; })[0];
+    if (!pid) { pid = "overview"; }
+    pages.forEach(function (p) { p.hidden = p.id !== pid; });
+    document.querySelectorAll("[data-nav]").forEach(function (a) {
+      if (a.dataset.nav === pid) { a.setAttribute("aria-current", "page"); } else { a.removeAttribute("aria-current"); }
+    });
+    document.querySelectorAll("[data-sub]").forEach(function (o) { o.classList.toggle("open", o.dataset.sub === pid); });
+    var target = h !== pid ? document.getElementById(h) : null;
+    if (target) { target.scrollIntoView(); } else { window.scrollTo(0, 0); }
+    var t = document.querySelector("#" + pid + " h1");
+    document.title = (t && pid !== "overview" ? t.textContent + " · " : "") + "Adili v3 Architecture Pack";
+    rail.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
+  }
+  var rail = document.querySelector("nav.rail"), menuBtn = document.getElementById("menu-btn");
+  menuBtn.addEventListener("click", function () {
+    var open = rail.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  window.addEventListener("hashchange", route);
+  route();
+
+  var viewer = document.getElementById("viewer"), stage = document.getElementById("viewer-stage"),
+      img = document.getElementById("viewer-img"), title = document.getElementById("viewer-title"),
+      fit = document.getElementById("v-fit"), full = document.getElementById("v-full"), last = null;
+  function mode(isFit) {
+    stage.classList.toggle("fit", isFit);
+    fit.setAttribute("aria-pressed", String(isFit)); full.setAttribute("aria-pressed", String(!isFit));
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".fig-open");
+    if (!b) { return; }
+    last = b; img.src = b.dataset.src; img.alt = b.dataset.title; title.textContent = b.dataset.title;
+    mode(true); viewer.hidden = false; document.getElementById("v-close").focus();
+  });
+  function close() { viewer.hidden = true; if (last) { last.focus(); } }
+  fit.addEventListener("click", function () { mode(true); });
+  full.addEventListener("click", function () { mode(false); });
+  document.getElementById("v-close").addEventListener("click", close);
+  stage.addEventListener("click", function (e) { if (e.target === stage) { close(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !viewer.hidden) { close(); } });
+})();
+</script>

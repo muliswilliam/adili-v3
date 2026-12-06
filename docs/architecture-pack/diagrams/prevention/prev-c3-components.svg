@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1400" viewBox="0 0 2200 1400" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker></defs>
+<rect width="2200" height="1400" fill="#ffffff"/>
+<text x="40" y="44" font-size="21" font-weight="bold" fill="#1a1a1a">Components: prevention service</text>
+<text x="40" y="68" font-size="12.5" fill="#555555">C4 Level 3. Three patterns share one service: the PC indicator (plan, quarterly report, feedback, score), deep reviews (examine, report, matrix, follow up) and advisories. Arrows to a dashed group apply to each component in it.</text>
+<rect x="40" y="240" width="1480" height="920" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="54" y="1134" font-size="13" font-weight="bold" fill="#1a1a1a">prevention</text>
+<text x="54" y="1149" font-size="10.5" fill="#555555">[Container: NestJS service]</text>
+<rect x="60" y="265" width="1440" height="160" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="74" y="399" font-size="13" font-weight="bold" fill="#1a1a1a">API</text>
+<text x="74" y="414" font-size="10.5" fill="#555555">[Group: NestJS controllers, REST /v1]</text>
+<rect x="60" y="450" width="1440" height="505" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="74" y="929" font-size="13" font-weight="bold" fill="#1a1a1a">Domain components</text>
+<text x="74" y="944" font-size="10.5" fill="#555555">[Group]</text>
+<rect x="1600" y="560" width="340" height="632" rx="10" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="8 5"/>
+<text x="1614" y="1166" font-size="13" font-weight="bold" fill="#1a1a1a">Platform services</text>
+<text x="1614" y="1181" font-size="10.5" fill="#555555">[Group: NestJS services]</text>
+<path d="M240.0,190.0 L240.0,285.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M600.0,190.0 L600.0,285.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M960.0,190.0 L960.0,285.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1320.0,190.0 L1320.0,285.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M780.0,425.0 L780.0,450.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M400.0,516.0 L440.0,516.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M760.0,516.0 L800.0,516.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1120.0,516.0 L1160.0,516.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M536.0,585.0 L536.0,630.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M864.0,630.0 L864.0,607.5 L696.0,607.5 L696.0,585.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1320.0,630.0 L1320.0,585.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M400.0,836.0 L440.0,836.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M760.0,836.0 L800.0,836.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1120.0,836.0 L1160.0,836.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1224.0,745.0 L1224.0,767.5 L1056.0,767.5 L1056.0,790.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M240.0,955.0 L240.0,995.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M600.0,955.0 L600.0,995.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M960.0,955.0 L960.0,995.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1320.0,955.0 L1320.0,995.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M240.0,1105.0 L240.0,1240.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M330.0,1105.0 L330.0,1205.0 L485.0,1205.0 L485.0,1245.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M720.0,1105.0 L720.0,1245.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M960.0,1105.0 L960.0,1250.0" fill="none" stroke="#333333" stroke-width="1.3" marker-start="url(#arrS)" marker-end="url(#arr)"/>
+<path d="M1480.0,1050.0 L1560.0,1050.0 L1560.0,870.0 L1600.0,870.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="80" y="100" width="1400" height="90" rx="6" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="780.0" y="133.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Staff console</text>
+<text x="780.0" y="147.6" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: TanStack Start]</text>
+<text x="780.0" y="166.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">EACC prevention officers and management; institution focal persons.</text>
+<rect x="1417.7" y="106.0" width="56.3" height="14" rx="7" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="1445.9" y="116.2" font-size="8.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle" letter-spacing="0.4">EXTENDED</text>
+<rect x="80" y="285" width="320" height="90" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="240.0" y="318.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">PC programme API</text>
+<text x="240.0" y="332.6" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: NestJS controller]</text>
+<text x="240.0" y="351.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Cycles, rules, participation, scores, exports.</text>
+<rect x="364.2" y="291.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="379.1" y="301.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="440" y="285" width="320" height="90" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="600.0" y="318.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Engagement API</text>
+<text x="600.0" y="332.6" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: NestJS controller]</text>
+<text x="600.0" y="351.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Examinations, assessments, follow-ups, empowerment.</text>
+<rect x="724.2" y="291.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="739.1" y="301.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="800" y="285" width="320" height="90" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="960.0" y="318.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Institution API</text>
+<text x="960.0" y="332.6" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: NestJS controller]</text>
+<text x="960.0" y="351.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Submissions, minutes, matrices, progress, evidence.</text>
+<rect x="1084.2" y="291.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1099.1" y="301.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="1160" y="285" width="320" height="90" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="1320.0" y="318.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Advisory API</text>
+<text x="1320.0" y="332.6" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: NestJS controller]</text>
+<text x="1320.0" y="351.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">General advisories, directives, letters.</text>
+<rect x="1444.2" y="291.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1459.1" y="301.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="80" y="470" width="320" height="115" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="240.0" y="516.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">PC cycles and rules</text>
+<text x="240.0" y="530.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Domain module]</text>
+<text x="240.0" y="549.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Guidelines, weights, deadlines, templates, scoring rules.</text>
+<rect x="364.2" y="476.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="379.1" y="486.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="440" y="470" width="320" height="115" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="600.0" y="509.4" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Submissions</text>
+<text x="600.0" y="523.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Domain module]</text>
+<text x="600.0" y="542.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Procedures, risk assessment (score = P × I), plan, quarterly</text>
+<text x="600.0" y="556.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">report, minutes.</text>
+<rect x="724.2" y="476.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="739.1" y="486.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="800" y="470" width="320" height="115" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="960.0" y="516.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Review and feedback</text>
+<text x="960.0" y="530.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Domain module]</text>
+<text x="960.0" y="549.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Checklist, advice, resubmission requests, approval.</text>
+<rect x="1084.2" y="476.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1099.1" y="486.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="1160" y="470" width="320" height="115" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="1320.0" y="509.4" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Letter composer</text>
+<text x="1320.0" y="523.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Domain module]</text>
+<text x="1320.0" y="542.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Templates, standard paragraphs, references, signatories,</text>
+<text x="1320.0" y="556.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">batches.</text>
+<rect x="1444.2" y="476.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1459.1" y="486.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="80" y="630" width="320" height="115" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="240.0" y="669.4" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Institutions and portfolios</text>
+<text x="240.0" y="683.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Domain module]</text>
+<text x="240.0" y="702.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Prevention view of institutions; officer portfolios, cover. Used by</text>
+<text x="240.0" y="716.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">every component.</text>
+<rect x="364.2" y="636.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="379.1" y="646.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="440" y="630" width="320" height="115" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="600.0" y="676.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Scoring</text>
+<text x="600.0" y="690.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Domain module]</text>
+<text x="600.0" y="709.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Applies the cycle&#x27;s rules; adjustments need a second officer.</text>
+<rect x="724.2" y="636.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="739.1" y="646.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="800" y="630" width="320" height="115" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="960.0" y="676.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Template importer</text>
+<text x="960.0" y="690.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Domain module]</text>
+<text x="960.0" y="709.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Reads institutions&#x27; Word or Excel templates (optional).</text>
+<rect x="1084.2" y="636.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1099.1" y="646.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="1160" y="630" width="320" height="115" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="1320.0" y="676.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Advisories and directives</text>
+<text x="1320.0" y="690.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Domain module]</text>
+<text x="1320.0" y="709.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Recipients by category; plan-and-report obligations.</text>
+<rect x="1444.2" y="636.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1459.1" y="646.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="80" y="790" width="320" height="115" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="240.0" y="829.4" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Engagements</text>
+<text x="240.0" y="843.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Domain module]</text>
+<text x="240.0" y="862.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Examination, risk assessment, programme monitoring, visit,</text>
+<text x="240.0" y="876.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">follow-up, empowerment: plan, team, fieldwork.</text>
+<rect x="364.2" y="796.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="379.1" y="806.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="440" y="790" width="320" height="115" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="600.0" y="829.4" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Findings and reports</text>
+<text x="600.0" y="843.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Domain module]</text>
+<text x="600.0" y="862.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Observation, risk, recommendation; review chain; report</text>
+<text x="600.0" y="876.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">generation.</text>
+<rect x="724.2" y="796.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="739.1" y="806.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="800" y="790" width="320" height="115" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="960.0" y="836.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Recommendation register</text>
+<text x="960.0" y="850.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Domain module]</text>
+<text x="960.0" y="869.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">One register for all sources, incl. complaints s.44.</text>
+<rect x="1084.2" y="796.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1099.1" y="806.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="1160" y="790" width="320" height="115" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="1320.0" y="836.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Implementation tracking</text>
+<text x="1320.0" y="850.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Domain module]</text>
+<text x="1320.0" y="869.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Matrices, progress with evidence, verification, overdue.</text>
+<rect x="1444.2" y="796.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1459.1" y="806.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="80" y="995" width="320" height="110" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="240.0" y="1038.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Repository and outbox</text>
+<text x="240.0" y="1052.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Drizzle, pg]</text>
+<text x="240.0" y="1071.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">State, audit and outbox in one transaction.</text>
+<rect x="364.2" y="1001.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="379.1" y="1011.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="440" y="995" width="320" height="110" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="600.0" y="1031.8" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Workflow workers</text>
+<text x="600.0" y="1045.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Temporal worker]</text>
+<text x="600.0" y="1064.8" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">CycleDeadlines, QuarterReminders, FeedbackDue, MatrixDue,</text>
+<text x="600.0" y="1078.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">ActionOverdue, Escalation.</text>
+<rect x="724.2" y="1001.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="739.1" y="1011.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="800" y="995" width="320" height="110" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="960.0" y="1031.8" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Event relay and consumers</text>
+<text x="960.0" y="1045.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: shared events library]</text>
+<text x="960.0" y="1064.8" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Publishes prevention events; consumes complaints referrals</text>
+<text x="960.0" y="1078.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">and s.44 decisions.</text>
+<rect x="1084.2" y="1001.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1099.1" y="1011.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="1160" y="995" width="320" height="110" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="1320.0" y="1038.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Platform clients</text>
+<text x="1320.0" y="1052.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Component: Generated OpenAPI clients]</text>
+<text x="1320.0" y="1071.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Timeouts, retries on idempotent calls.</text>
+<rect x="1444.2" y="1001.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1459.1" y="1011.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<path d="M130,1250 A110.0,10 0 0,1 350,1250 L350,1340 A110.0,10 0 0,1 130,1340 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<path d="M130,1250 A110.0,10 0 0,0 350,1250" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="240.0" y="1301.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Prevention DB</text>
+<text x="240.0" y="1315.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: PostgreSQL]</text>
+<rect x="314.2" y="1256.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="329.1" y="1266.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="400" y="1245" width="170" height="100" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="485.0" y="1293.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">OpenBao</text>
+<text x="485.0" y="1307.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Secrets and keys]</text>
+<rect x="610" y="1245" width="230" height="100" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="725.0" y="1293.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Workflow engine</text>
+<text x="725.0" y="1307.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: Temporal]</text>
+<path d="M892,1250 L1188,1250 A12,45.0 0 0,1 1188,1340 L892,1340 A12,45.0 0 0,1 892,1250 Z" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<path d="M1188,1250 A12,45.0 0 0,0 1188,1340" fill="none" stroke="#555555" stroke-width="1.2"/>
+<text x="1034.0" y="1291.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Message broker</text>
+<text x="1034.0" y="1305.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: RabbitMQ]</text>
+<rect x="1620" y="600" width="300" height="62" rx="6" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1770.0" y="629.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">directory</text>
+<text x="1770.0" y="643.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS]</text>
+<rect x="1857.7" y="606.0" width="56.3" height="14" rx="7" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="1885.9" y="616.2" font-size="8.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle" letter-spacing="0.4">EXTENDED</text>
+<rect x="1620" y="676" width="300" height="62" rx="6" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1770.0" y="705.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">documents</text>
+<text x="1770.0" y="719.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS]</text>
+<rect x="1857.7" y="682.0" width="56.3" height="14" rx="7" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="1885.9" y="692.2" font-size="8.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle" letter-spacing="0.4">EXTENDED</text>
+<rect x="1620" y="752" width="300" height="62" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="1770.0" y="781.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">correspondence</text>
+<text x="1770.0" y="795.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS]</text>
+<rect x="1884.2" y="758.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1899.1" y="768.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="1620" y="828" width="300" height="62" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="1770.0" y="857.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">notifications</text>
+<text x="1770.0" y="871.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS]</text>
+<rect x="1620" y="904" width="300" height="62" rx="6" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1770.0" y="933.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">integration-gateway</text>
+<text x="1770.0" y="947.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS]</text>
+<rect x="1857.7" y="910.0" width="56.3" height="14" rx="7" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="1885.9" y="920.2" font-size="8.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle" letter-spacing="0.4">EXTENDED</text>
+<rect x="1620" y="980" width="300" height="62" rx="6" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="1770.0" y="1009.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">ai-gateway</text>
+<text x="1770.0" y="1023.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS]</text>
+<rect x="1620" y="1056" width="300" height="62" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="1770.0" y="1085.5" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">complaints</text>
+<text x="1770.0" y="1099.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[Container: NestJS]</text>
+<rect x="1884.2" y="1062.0" width="29.8" height="14" rx="7" fill="#1a1a1a"/>
+<text x="1899.1" y="1072.2" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.4">NEW</text>
+<rect x="202.8" y="212.5" width="74.4" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="240.0" y="226.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Uses</text>
+<text x="240.0" y="238.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[JSON/HTTPS]</text>
+<rect x="562.8" y="212.5" width="74.4" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="600.0" y="226.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Uses</text>
+<text x="600.0" y="238.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[JSON/HTTPS]</text>
+<rect x="922.8" y="212.5" width="74.4" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="960.0" y="226.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Uses</text>
+<text x="960.0" y="238.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[JSON/HTTPS]</text>
+<rect x="1282.8" y="212.5" width="74.4" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1320.0" y="226.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Uses</text>
+<text x="1320.0" y="238.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[JSON/HTTPS]</text>
+<rect x="826.0" y="427.5" width="28.1" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="840.0" y="441.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Call</text>
+<rect x="392.5" y="489.0" width="55.0" height="32.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="420.0" y="502.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Sets</text>
+<text x="420.0" y="515.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">deadlines</text>
+<rect x="756.6" y="495.5" width="46.8" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="780.0" y="509.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Queues</text>
+<rect x="1120.7" y="489.0" width="38.6" height="32.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1140.0" y="502.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Drafts</text>
+<text x="1140.0" y="515.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">letters</text>
+<rect x="496.0" y="598.5" width="80.0" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="536.0" y="612.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Dates, minutes</text>
+<rect x="753.1" y="598.5" width="53.7" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="780.0" y="612.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Fills rows</text>
+<rect x="1284.1" y="598.5" width="71.9" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1320.0" y="612.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Issues letters</text>
+<rect x="395.5" y="815.5" width="49.1" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="420.0" y="829.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Records</text>
+<rect x="759.0" y="815.5" width="42.1" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="780.0" y="829.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Raises</text>
+<rect x="1119.4" y="815.5" width="41.1" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1140.0" y="829.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Tracks</text>
+<rect x="1119.0" y="758.5" width="42.1" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1140.0" y="772.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Raises</text>
+<rect x="216.3" y="965.5" width="47.3" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="240.0" y="979.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Persists</text>
+<rect x="562.0" y="965.5" width="75.9" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="600.0" y="979.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Starts, signals</text>
+<rect x="915.0" y="965.5" width="89.9" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="960.0" y="979.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Emits, consumes</text>
+<rect x="1282.9" y="965.5" width="74.2" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1320.0" y="979.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Calls platform</text>
+<rect x="203.2" y="1169.5" width="73.6" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="240.0" y="1183.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Reads, writes</text>
+<text x="240.0" y="1195.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[SQL]</text>
+<rect x="367.1" y="1195.5" width="85.9" height="19.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="410.0" y="1209.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Gets credentials</text>
+<rect x="689.9" y="1169.5" width="60.2" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="720.0" y="1183.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Polls tasks</text>
+<text x="720.0" y="1195.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[gRPC]</text>
+<rect x="930.8" y="1168.0" width="58.4" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="960.0" y="1181.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Publishes,</text>
+<text x="960.0" y="1194.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">consumes</text>
+<text x="960.0" y="1206.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[AMQP]</text>
+<rect x="1510.1" y="1069.5" width="89.7" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1555.0" y="1083.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Calls</text>
+<text x="1555.0" y="1095.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[REST /internal/v1]</text>
+<rect x="1620" y="250" width="270" height="186" rx="6" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1632" y="269" font-size="11.5" font-weight="bold" fill="#1a1a1a">Key</text>
+<rect x="1632" y="282" width="28" height="18" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="1672" y="295" font-size="10.5" fill="#1a1a1a">New container or component</text>
+<rect x="1632" y="308" width="28" height="18" rx="3" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1672" y="321" font-size="10.5" fill="#1a1a1a">Platform, extended</text>
+<rect x="1632" y="334" width="28" height="18" rx="3" fill="#e4e4e4" stroke="#555555" stroke-width="1.2"/>
+<text x="1672" y="347" font-size="10.5" fill="#1a1a1a">Platform, reused</text>
+<rect x="1632" y="360" width="28" height="18" rx="3" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1672" y="373" font-size="10.5" fill="#1a1a1a">External system</text>
+<rect x="1632" y="386" width="28" height="18" rx="3" fill="none" stroke="#666" stroke-dasharray="5 3"/>
+<text x="1672" y="399" font-size="10.5" fill="#1a1a1a">Boundary or group</text>
+<path d="M1632,421 L1660,421" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="1672" y="425" font-size="10.5" fill="#1a1a1a">Relationship</text>
+<text x="40" y="1384" font-size="10.5" fill="#555555">C4 model, Level 3 (Component) · Draft v0.2 · 27 Nov 2026</text>
+</svg>

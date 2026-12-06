@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1040" viewBox="0 0 1760 1040" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker></defs>
+<rect width="1760" height="1040" fill="#ffffff"/>
+<text x="40" y="44" font-size="21" font-weight="bold" fill="#1a1a1a">System Context: Adili Online v3, complaints, investigations, reviews and advisories</text>
+<text x="40" y="68" font-size="12.5" fill="#555555">C4 Level 1. Who uses the platform for this scope and which outside systems it depends on.</text>
+<path d="M162.5,265.0 L162.5,420.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M397.5,265.0 L397.5,420.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M632.5,265.0 L632.5,420.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M867.5,265.0 L867.5,420.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1102.5,265.0 L1102.5,420.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1337.5,265.0 L1337.5,420.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1572.5,265.0 L1572.5,420.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M165.0,570.0 L165.0,720.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M403.0,570.0 L403.0,720.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M641.0,570.0 L641.0,720.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M879.0,720.0 L879.0,570.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1117.0,570.0 L1117.0,720.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1355.0,570.0 L1355.0,720.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<path d="M1593.0,720.0 L1593.0,570.0" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="60" y="126" width="205" height="139" rx="22" fill="#7a7a7a" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="162.5" cy="122" r="22" fill="#7a7a7a" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="162.5" y="180.3" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Complainant</text>
+<text x="162.5" y="194.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person, external]</text>
+<text x="162.5" y="213.3" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">Member of the public, public officer or</text>
+<text x="162.5" y="227.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">whistle-blower. May stay anonymous.</text>
+<rect x="295" y="126" width="205" height="139" rx="22" fill="#7a7a7a" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="397.5" cy="122" r="22" fill="#7a7a7a" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="397.5" y="180.3" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Subject officer</text>
+<text x="397.5" y="194.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person, external]</text>
+<text x="397.5" y="213.3" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">Public officer complained against.</text>
+<text x="397.5" y="227.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">Answers allegations, receives letters.</text>
+<rect x="530" y="126" width="205" height="139" rx="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="632.5" cy="122" r="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="632.5" y="180.3" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Institution focal point</text>
+<text x="632.5" y="194.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person]</text>
+<text x="632.5" y="213.3" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">Accounting officer, CPC secretary or</text>
+<text x="632.5" y="227.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">integrity officer of a public body.</text>
+<rect x="765" y="126" width="205" height="139" rx="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="867.5" cy="122" r="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="867.5" y="180.3" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Reporting authority officer</text>
+<text x="867.5" y="194.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person]</text>
+<text x="867.5" y="213.3" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">Records, triages and investigates</text>
+<text x="867.5" y="227.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">complaints; approves reports.</text>
+<rect x="1000" y="126" width="205" height="139" rx="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="1102.5" cy="122" r="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1102.5" y="171.9" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Responsible Commission</text>
+<text x="1102.5" y="188.8" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">officer</text>
+<text x="1102.5" y="202.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person]</text>
+<text x="1102.5" y="221.8" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">DIALs reviewer. Refers declaration</text>
+<text x="1102.5" y="235.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">non-compliance to EACC.</text>
+<rect x="1235" y="126" width="205" height="139" rx="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="1337.5" cy="122" r="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1337.5" y="180.3" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">EACC complaints officer</text>
+<text x="1337.5" y="194.2" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person]</text>
+<text x="1337.5" y="213.3" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">Analyst or supervisor who decides on</text>
+<text x="1337.5" y="227.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">complaints and RA results.</text>
+<rect x="1470" y="126" width="205" height="139" rx="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="1572.5" cy="122" r="22" fill="#2e2e2e" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1572.5" y="171.9" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">EACC Preventive Services</text>
+<text x="1572.5" y="188.8" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">officer</text>
+<text x="1572.5" y="202.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Person]</text>
+<text x="1572.5" y="221.8" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">Runs system reviews, issues</text>
+<text x="1572.5" y="235.4" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">advisories, verifies follow-up.</text>
+<rect x="60" y="420" width="1640" height="150" rx="6" fill="#3d3d3d" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="880.0" y="481.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Adili Online v3</text>
+<text x="880.0" y="495.6" font-size="10.5" font-weight="normal" font-style="normal" fill="#e6e6e6" text-anchor="middle">[Software System]</text>
+<text x="880.0" y="514.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#f2f2f2" text-anchor="middle">EACC&#x27;s integrity platform. In this scope: complaint intake and register (Form N), triage, investigation and findings, EACC decisions and ICMS hand-off, system reviews, advisories, recommendation tracking, and secure correspondence. Declarations (DIALs) run on the same platform.</text>
+<rect x="60" y="720" width="210" height="130" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="165.0" y="764.9" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">IPRS</text>
+<text x="165.0" y="778.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="165.0" y="797.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">National identity records. Confirms ID</text>
+<text x="165.0" y="811.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">details.</text>
+<rect x="298" y="720" width="210" height="130" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="403.0" y="764.9" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">EACC ICMS</text>
+<text x="403.0" y="778.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="403.0" y="797.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">EACC&#x27;s case management for criminal</text>
+<text x="403.0" y="811.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">investigations.</text>
+<rect x="536" y="720" width="210" height="130" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="641.0" y="764.9" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">EACC EDRMS (Alfresco)</text>
+<text x="641.0" y="778.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="641.0" y="797.9" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">EACC&#x27;s records system: the store of</text>
+<text x="641.0" y="811.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">record for every file.</text>
+<rect x="774" y="720" width="210" height="130" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="879.0" y="771.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">EACC HR system</text>
+<text x="879.0" y="785.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="879.0" y="804.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Staff joiners, moves and exits.</text>
+<rect x="1012" y="720" width="210" height="130" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1117.0" y="771.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Government PC evaluation</text>
+<text x="1117.0" y="785.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="1117.0" y="804.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Receives final PC scores.</text>
+<rect x="1250" y="720" width="210" height="130" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1355.0" y="771.7" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Email and SMS providers</text>
+<text x="1355.0" y="785.5" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="1355.0" y="804.7" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Deliver notices, reminders and codes.</text>
+<rect x="1488" y="720" width="210" height="130" rx="6" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1593.0" y="763.2" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Federated RA and</text>
+<text x="1593.0" y="780.1" font-size="13.5" font-weight="bold" font-style="normal" fill="#1a1a1a" text-anchor="middle">Commission systems</text>
+<text x="1593.0" y="794.0" font-size="10.5" font-weight="normal" font-style="normal" fill="#555555" text-anchor="middle">[External Software System]</text>
+<text x="1593.0" y="813.1" font-size="10.5" font-weight="normal" font-style="normal" fill="#262626" text-anchor="middle">Own case systems connected by API.</text>
+<rect x="79.4" y="320.0" width="165.2" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="162.0" y="333.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Lodges complaints, tracks status,</text>
+<text x="162.0" y="346.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">answers requests for information</text>
+<text x="162.0" y="358.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="316.4" y="313.5" width="161.2" height="57.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="397.0" y="327.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Receives allegations and letters,</text>
+<text x="397.0" y="340.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">makes representations, uploads</text>
+<text x="397.0" y="353.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">documents</text>
+<text x="397.0" y="365.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="541.5" y="320.0" width="181.0" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="632.0" y="333.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Responds to reviews and advisories,</text>
+<text x="632.0" y="346.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">submits plans and evidence</text>
+<text x="632.0" y="358.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="784.4" y="320.0" width="165.2" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="867.0" y="333.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Records, triages and investigates</text>
+<text x="867.0" y="346.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">complaints, reports results</text>
+<text x="867.0" y="358.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="1020.0" y="320.0" width="164.1" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1102.0" y="333.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Refers non-compliance, requests</text>
+<text x="1102.0" y="346.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">advice</text>
+<text x="1102.0" y="358.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="1257.4" y="320.0" width="159.2" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1337.0" y="333.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Decides: clarify, close, advise or</text>
+<text x="1337.0" y="346.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">investigate</text>
+<text x="1337.0" y="358.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="1491.1" y="320.0" width="161.7" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1572.0" y="333.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Runs reviews, issues advisories,</text>
+<text x="1572.0" y="346.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">verifies implementation</text>
+<text x="1572.0" y="358.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[HTTPS]</text>
+<rect x="93.9" y="629.5" width="142.2" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="165.0" y="643.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Verifies identity at capture</text>
+<text x="165.0" y="655.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[REST, via integration gateway]</text>
+<rect x="306.7" y="623.0" width="192.7" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="403.0" y="636.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Hands over cases; checks existing COI</text>
+<text x="403.0" y="649.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">inquiries</text>
+<text x="403.0" y="661.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[REST, via integration gateway]</text>
+<rect x="542.3" y="623.0" width="197.3" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="641.0" y="636.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Stores and reads every case and review</text>
+<text x="641.0" y="649.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">file</text>
+<text x="641.0" y="661.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[REST or CMIS (to confirm)]</text>
+<rect x="826.5" y="629.5" width="105.0" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="879.0" y="643.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Sends staff changes</text>
+<text x="879.0" y="655.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[File or API]</text>
+<rect x="1064.7" y="629.5" width="104.5" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1117.0" y="643.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Receives PC scores</text>
+<text x="1117.0" y="655.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[File export today]</text>
+<rect x="1282.0" y="629.5" width="146.0" height="31.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1355.0" y="643.0" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Sends notices and reminders</text>
+<text x="1355.0" y="655.0" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[SMTP, SMS API]</text>
+<rect x="1502.5" y="623.0" width="181.0" height="44.0" fill="#ffffff" fill-opacity="0.94" rx="3"/>
+<text x="1593.0" y="636.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">Submits complaints and results; gets</text>
+<text x="1593.0" y="649.5" font-size="10.5" fill="#1a1a1a" text-anchor="middle">decisions</text>
+<text x="1593.0" y="661.5" font-size="9.5" font-style="italic" fill="#555555" text-anchor="middle">[REST /v1, OAuth2, webhooks]</text>
+<rect x="1440" y="870" width="270" height="160" rx="6" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1452" y="889" font-size="11.5" font-weight="bold" fill="#1a1a1a">Key</text>
+<circle cx="1466" cy="904" r="5" fill="#2e2e2e"/><rect x="1456" y="908" width="20" height="12" rx="5" fill="#2e2e2e"/>
+<text x="1492" y="915" font-size="10.5" fill="#1a1a1a">Person (internal user)</text>
+<circle cx="1466" cy="930" r="5" fill="#7a7a7a"/><rect x="1456" y="934" width="20" height="12" rx="5" fill="#7a7a7a"/>
+<text x="1492" y="941" font-size="10.5" fill="#1a1a1a">Person (outside user)</text>
+<rect x="1452" y="954" width="28" height="18" rx="3" fill="#3d3d3d" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1492" y="967" font-size="10.5" fill="#1a1a1a">Software system in scope</text>
+<rect x="1452" y="980" width="28" height="18" rx="3" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1492" y="993" font-size="10.5" fill="#1a1a1a">External software system</text>
+<path d="M1452,1015 L1480,1015" stroke="#333333" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="1492" y="1019" font-size="10.5" fill="#1a1a1a">Relationship: uses / sends to</text>
+<text x="40" y="1024" font-size="10.5" fill="#555555">C4 model, Level 1 (System Context) · Draft v0.2 · 27 Nov 2026</text>
+</svg>
